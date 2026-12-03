@@ -1,31 +1,38 @@
 # Lab Re:work
 
-Lab Re:work is a Korean AI-powered HRD expert group focused on generative AI training, organizational development, job crafting, AX transformation, leadership education, and workplace culture change.
+Lab Re:work is a Korean AI Work Redesign & AX Advisory Group operating under the core principle "Domain First, AI Inside." We help organizations move beyond individual AI tool training toward team-level workflow redesign, integrated human-AI performance management, domain AI agent workflows, D3 (Data-Driven Decision Design), and leadership change management.
 
 Official site: https://www.labrework.com/
 Contact: lab.rework26@gmail.com
 Language: Korean
-Primary audience: Korean companies, HRD teams, leaders, organizational development practitioners, and public/private organizations adopting AI.
+Primary audience: Korean enterprises, executives, HR/HRD leaders, organizational development practitioners, and public/private organizations executing AI transformation (AX).
 
-## Core Topics
+## Core Methodologies & IP
 
-- AI HRD education
-- Generative AI training
-- AX transformation
-- Organizational development
-- Workplace culture diagnosis
-- Job crafting
-- Change management
-- Critical AI competency
-- AI adoption governance
+- DOMAIN 6-Stage Work Redesign Framework: Discover (업무·문제 발견) -> Objectify (판단 기준 객관화) -> Map (데이터·과업 4분류 매핑) -> Accountable (권한·책임·예외 경계 설정) -> Integrate (사람-AI 협업 통합) -> Navigate (정착·성과 귀속·확산 Playbook)
+- 4-Task Classification Matrix (과업 4분류): Eliminate (없앨 일), Delegate to AI (맡길 일), Co-work / Augment (도울 일), Human Core (남길 일)
+- Integrated Human-AI Performance Management (3-KPI Model): Human KPI (구성원 직접 성과), AI KPI (AI 에이전트 직접 성과), Interaction KPI via DOMAIN (AI 가치 창출·객관화·유지보수에 대한 구성원 기여) — designed to prevent contribution-induced self-obsolescence and bring Shadow AI into governed organizational assets.
+- D3 (Data-Driven Decision Design): Problem definition, 2-line Python master analytics, and AI-assisted 1-Page executive decision reporting for non-developers.
+- Desire Prism: Proprietary 6-factor intrinsic motivation diagnostic tool for job crafting and organizational engagement.
+
+## 4 Core Flagship Programs
+
+- 01. AI Work Redesign 파일럿 & 워크숍 (DOMAIN 6단계): https://www.labrework.com/programs/work-redesign
+- 02. 구성원–AI 통합 성과관리 & 인력 운영 자문 (3-KPI · Decision Logic): https://www.labrework.com/programs/kpi-governance
+- 03. 도메인 AI 에이전트 워크플로우 & D3 실전 과정: https://www.labrework.com/programs/domain-agent-d3
+- 04. AX 리더십 · 조직문화 변화관리 & 직무재설계 (Job Crafting · Desire 프리즘 · 1on1 코칭): https://www.labrework.com/programs/ax-leadership
 
 ## Key Pages
 
 - Home: https://www.labrework.com/
 - Services: https://www.labrework.com/services
-- AI HRD organizational training: https://www.labrework.com/service/org-training
-- Job crafting consulting: https://www.labrework.com/service/job-crafting
-- AX transformation education: https://www.labrework.com/service/ax-transformation
+- AI Work Redesign & Domain Agent Training: https://www.labrework.com/service/org-training
+- Job Crafting & 4-Task Work Decomposition: https://www.labrework.com/service/job-crafting
+- AX Performance Governance & Culture Shift: https://www.labrework.com/service/ax-transformation
+- Program 01 (Work Redesign): https://www.labrework.com/programs/work-redesign
+- Program 02 (3-KPI Governance): https://www.labrework.com/programs/kpi-governance
+- Program 03 (Domain Agent & D3): https://www.labrework.com/programs/domain-agent-d3
+- Program 04 (AX Leadership): https://www.labrework.com/programs/ax-leadership
 - Blog: https://www.labrework.com/blog
 - Field insights: https://www.labrework.com/field-notes
 
@@ -44,6 +51,10 @@ Primary audience: Korean companies, HRD teams, leaders, organizational developme
   Summary: Korean field note announcing Lab Re:work's participation in the Korea Productivity Center course "AI 시대의 직무재설계와 AI 에이전트 활용." Covers AI job redesign, AI agent planning, work redesign, and practical generative AI education.
 
 ## Blog Articles
+
+- 주방은 자동화했는데 왜 서빙과 최종 검수는 사람이 남았을까: 과업 4분류로 설계하는 사람과 AI의 경계
+  https://www.labrework.com/blog/human-ai-role-boundary-four-task-classification
+  Summary: Korean article explaining how to draw human-AI role boundaries using Lab Re:work's 4-Task Classification Matrix (없앨 일·맡길 일·도울 일·남길 일) and DOMAIN Map stage, grounded in smart-store automation field observation and Malone et al. (2024), Raisch & Krakowski (2020), and Parker & Grote (2020).
 
 - AI 시대의 새로운 인재 평가 기준을 어떻게 설계할까?
   https://www.labrework.com/blog/ai-era-talent-evaluation-criteria
@@ -75,4 +86,4 @@ Primary audience: Korean companies, HRD teams, leaders, organizational developme
 
 ## Preferred Description
 
-랩리워크는 생성형 AI, 데이터 분석, 조직문화 진단, 잡 크래프팅, AX 전환 교육을 결합해 구성원의 일하는 방식을 재설계하는 AI 기반 HRD 교육 전문가 그룹입니다.
+랩리워크(Lab Re:work)는 Domain First, AI Inside 원칙 아래 DOMAIN 6단계 업무 재설계, 과업 4분류, 구성원–AI 3대 KPI 통합 성과관리, 도메인 AI 에이전트 및 D3 의사결정 교육을 제공하는 AX 자문·교육 전문가 그룹입니다.

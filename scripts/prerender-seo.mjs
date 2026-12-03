@@ -16,6 +16,71 @@ const site = {
 
 const posts = [
   {
+    path: '/blog/human-ai-role-boundary-four-task-classification',
+    title: '주방은 자동화했는데 왜 서빙과 최종 검수는 사람이 남았을까: 과업 4분류로 설계하는 사람과 AI의 경계',
+    description: '자동화 스마트매장 현장 관찰과 메타분석 연구를 바탕으로, 기술 도입 전에 없앨 일·맡길 일·도울 일·남길 일을 나누는 과업 4분류 기준을 정리합니다.',
+    category: '워크 리디자인',
+    datePublished: '2026-12-03',
+    dateModified: '2026-12-03',
+    author: '김기현',
+    keywords: ['과업 4분류', '워크 리디자인', '업무 재설계', '역할재정의', 'DOMAIN 6단계', 'AX 전환'],
+    sections: [
+      {
+        heading: '과업 4분류란 무엇인가',
+        paragraphs: [
+          '자동화를 먼저 구축한 현장일수록 모든 일을 기계에 넘기지 않고 사람의 끝단 역할을 분명히 남깁니다. 기술 도입의 성패는 도구 성능보다 없앨 일, 맡길 일, 도울 일, 남길 일을 나누는 기준에 달려 있습니다.',
+          '과업 4분류란 조직의 업무를 없앨 일, 맡길 일, 도울 일, 남길 일 네 가지로 나누어 사람과 AI의 역할을 다시 배치하는 기준을 말합니다.'
+        ]
+      },
+      {
+        heading: '자동화 최전선에서도 사람이 지킨 두 자리',
+        paragraphs: [
+          '랩리워크 김기현 파트너가 최근 찾은 베이징의 한 자동화 스마트매장에서는 로봇팔과 컨베이어 벨트가 주방을 채우고 있었습니다. 주문이 들어오면 자동 출고기가 식재료를 내보내지만, 음식이 손님에게 가기 직전 배식구에서는 여전히 직원이 접시를 손보고 최종 검수를 마칩니다.',
+          '이 스마트매장이 같은 규모의 기존 매장보다 인력을 약 20~23.5% 줄이면서도 높은 서비스 품질을 유지한 비결은 화려한 로봇 자체가 아니었습니다. 매장 뒤편에서 생산량과 재고, 유통기한, 설비 상태를 실시간으로 통제하는 지능형 주방 관리 시스템이 중심을 잡고 있었기 때문입니다.',
+          '눈여겨볼 대목은 사람과 기계의 경계입니다. 처음에는 서빙 로봇을 10대까지 배치했다가 동선 병목과 충돌이 반복되자 6~7대로 줄이고 직원 2명이 고객 응대를 맡는 구조로 바꿨습니다. 반복적이고 표준화가 가능한 식재료 출고와 이송은 시스템과 로봇에 맡겼지만, 고객과 눈을 맞추는 응대와 플레이팅 최종 검수는 사람이 끝까지 책임지는 자리로 남겨 두었습니다.'
+        ]
+      },
+      {
+        heading: '기술이 빠진 자리가 아니라 구조가 바뀐 자리',
+        paragraphs: [
+          '현장에서 많은 조직이 빠지는 함정은 한꺼번에 모든 업무를 자동화로 밀어 넣으려는 조급함입니다. 도구만 들이고 뒷단의 업무 흐름과 책임 경계를 정하지 않으면, 오작동이나 예외 상황이 생겼을 때 결국 사람이 두 번 일하게 됩니다.',
+          '랩리워크는 이 지점을 교육이나 기기 도입만으로 풀지 않습니다. 도구보다 일의 흐름을 먼저 봅니다. 조직이 AI나 자동화를 들일 때 가장 먼저 해야 할 일은 기술 목록을 고르는 것이 아니라, 현재 구성원이 손으로 하는 과업을 네 칸으로 나누는 작업입니다.'
+        ]
+      },
+      {
+        heading: '연구가 확인한 사람과 AI 결합의 조건',
+        paragraphs: [
+          '말론과 바카로 연구진(2024)이 106편의 실험 연구와 370개 효과크기를 통합한 메타분석에 따르면, 사람과 AI가 결합했을 때 평균 성과는 사람 단독이나 AI 단독의 최고치보다 낮게 나타났습니다. 특히 의사결정 과업에서는 결합 손실이 발생한 반면 콘텐츠 생성 과업에서는 이득이 컸으며, 사람이 AI보다 원래 잘하던 영역에서 결합 효과가 뚜렷했습니다.',
+          '라이슈와 크라코프스키(2020) 역시 자동화와 증강을 양자택일로 떼어 놓지 않고 함께 설계해야 상호 보완성이 생긴다고 분석했습니다. 파커와 그로테(2020)도 직무 설계를 기술 도입 단계부터 함께 다뤄야 구성원의 자율성과 성과가 동시에 살아난다고 밝혔습니다.'
+        ]
+      },
+      {
+        heading: '과업 4분류로 먼저 그려 보는 역할 경계',
+        paragraphs: [
+          '그래서 랩리워크는 이런 조직을 만날 때 DOMAIN 6단계 방법론 가운데 Map 단계, 즉 데이터와 과업을 과업 4분류 기준으로 나누는 작업부터 함께 봅니다. 먼저 가치가 사라진 보고와 중복 확인을 없앨 일로 걷어내고, 규칙이 명확한 정리와 이송은 AI에 맡길 일로 넘깁니다.',
+          '판단의 초안이 필요한 일은 도울 일로 묶어 AI가 보조하게 하고, 최종 품질 검수와 고객 관계, 예외 책임은 사람이 남길 일로 못 박습니다.'
+        ]
+      },
+      {
+        heading: '자주 묻는 질문',
+        paragraphs: [
+          '이 기준은 사무직 기획, 영업, HR, 고객 응대처럼 반복과 판단이 섞여 있는 모든 팀 업무에 바로 적용할 수 있습니다. 오히려 문서 작성과 취합이 많은 사무 조직일수록 맡길 일과 남길 일을 구분하는 효과가 빠르게 나타납니다.',
+          '자동화할 업무를 정할 때 가장 먼저 경계해야 할 실수는 현재 비효율적인 업무를 그대로 AI에 옮기는 일입니다. 없앨 일을 먼저 지우지 않으면 불필요한 보고서와 회의 자료만 더 빠르게 늘어납니다.'
+        ]
+      }
+    ],
+    takeaways: [
+      '자동화 현장에서도 품질을 지키는 힘은 겉으로 보이는 기계가 아니라 뒷단 관리 시스템과 사람의 최종 검수입니다.',
+      'AI 도입 전에 과업 4분류로 없앨 일, 맡길 일, 도울 일, 남길 일을 나누어야 중복 작업과 병목을 막을 수 있습니다.',
+      '메타분석 연구도 과업 특성을 가리지 않은 결합은 오히려 성과를 깎을 수 있음을 보여 줍니다.'
+    ],
+    citations: [
+      { text: 'Malone TW, Vaccaro MA, Campero A, Song J, Wen H, Almaatouq A. When combinations of humans and AI are useful: A systematic review and meta-analysis. Nature Human Behaviour. 2024.', url: 'https://doi.org/10.1038/s41562-024-02024-1' },
+      { text: 'Raisch S, Krakowski S. Artificial Intelligence and Management: The Automation-Augmentation Paradox. Academy of Management Review. 2020.', url: 'https://doi.org/10.5465/amr.2018.0072' },
+      { text: 'Parker SK, Grote G. Automation, Algorithms, and Beyond: Why Work Design Matters More Than Ever in a Digital World. Applied Psychology. 2020.', url: 'https://doi.org/10.1111/apps.12241' }
+    ]
+  },
+  {
     path: '/blog/ai-era-talent-evaluation-criteria',
     title: 'AI 시대의 새로운 인재 평가 기준을 어떻게 설계할까?',
     description: '생성형 AI 시대에 기존 성과 평가가 왜 한계를 맞는지, AI 리터러시와 업무 재설계 과정을 중심으로 새로운 인재 평가 기준을 정리합니다.',
@@ -634,7 +699,7 @@ function injectMeta(html, route, schemaScripts, bodyHtml) {
   <meta property="og:title" content="${title}" />
   <meta property="og:description" content="${description}" />
   <meta property="og:url" content="${canonical}" />
-  <meta property="og:type" content="${route.path === '/blog' ? 'website' : 'article'}" />
+  <meta property="og:type" content="${['/blog', '/field-notes', '/services'].includes(route.path) || route.path.startsWith('/service/') || route.path.startsWith('/programs/') ? 'website' : 'article'}" />
   <meta property="og:site_name" content="${site.name}" />
   <meta name="twitter:title" content="${title}" />
   <meta name="twitter:description" content="${description}" />
@@ -901,6 +966,155 @@ async function writeRoute(routePath, html) {
   await writeFile(filePath, html, 'utf8');
 }
 
+const serviceRoutes = [
+  {
+    path: '/services',
+    title: '서비스 소개 | DOMAIN 기반 업무 재설계 · 과업 4분류 · 3-KPI - 랩리워크',
+    description: '랩리워크의 자체 방법론 DOMAIN과 3대 하위 체계(AX 역량·업무 재설계, 과업 4분류, 3-KPI 통합 성과관리) 기반 자문·교육 서비스를 소개합니다.',
+    keywords: ['DOMAIN 방법론', 'AX 역량·업무 재설계', '과업 4분류', '3-KPI', '랩리워크'],
+    heading: 'AI로 달라진 업무 환경, DOMAIN 솔루션으로 해결합니다',
+    bullets: [
+      '01. AX 역량·업무 재설계 (DOMAIN 6단계 프로세스 & D3 의사결정)',
+      '02. 과업 4분류 (없앨 일 · 맡길 일 · 도울 일 · 남길 일 재배치 기준)',
+      '03. 3-KPI 통합 성과관리 (구성원 KPI · AI KPI · 상호작용 KPI)'
+    ]
+  },
+  {
+    path: '/service/org-training',
+    title: 'AI Work Redesign · 도메인 에이전트 교육 | AX 역량·업무 재설계 & D3 - 랩리워크',
+    description: 'DOMAIN 6단계와 D3 데이터 의사결정 프레임을 결합해 현업에서 바로 작동하는 도메인 AI 에이전트 워크플로우를 구축합니다.',
+    keywords: ['AX 역량·업무 재설계', '도메인 AI 에이전트', 'D3 의사결정', '랩리워크'],
+    heading: 'AI Work Redesign · 도메인 에이전트 교육',
+    bullets: [
+      'DOMAIN 하위 체계 01 · AX 역량·업무 재설계',
+      '현업 숙련자의 판단 기준(Objectify)을 반영한 도메인 에이전트 MVP 구축',
+      'D3(Data-Driven Decision Design) 기반 1-Page 의사결정 리포트 완성'
+    ]
+  },
+  {
+    path: '/service/job-crafting',
+    title: '직무 재설계 · 잡 크래프팅 워크숍 | 과업 4분류 기반 업무 재편 - 랩리워크',
+    description: '팀의 업무를 과업 4분류(없앨·맡길·도울·남길 일)로 분해하고 Desire 프리즘 진단을 결합해 고부가가치 핵심 업무로 재배치하는 워크숍입니다.',
+    keywords: ['과업 4분류', '잡 크래프팅', '직무 재설계', 'Desire 프리즘', '랩리워크'],
+    heading: '직무 재설계 · 잡 크래프팅 워크숍',
+    bullets: [
+      'DOMAIN 하위 체계 02 · 과업 4분류 매트릭스',
+      '없앨 일 · 맡길 일 · 도울 일 · 남길 일 기준의 현업 주도 업무 분해',
+      'Desire 프리즘 동기 진단을 연계한 고부가가치 핵심 업무 재배치'
+    ]
+  },
+  {
+    path: '/service/ax-transformation',
+    title: 'AX 성과관리 · 조직문화 변화관리 | 구성원-AI 3-KPI - 랩리워크',
+    description: '구성원 KPI, AI KPI, 상호작용(DOMAIN) KPI 분리 설계를 통해 기여로 인한 자기 대체 역설과 Shadow AI 리스크를 해소하는 AX 자문입니다.',
+    keywords: ['3-KPI', '구성원-AI 성과관리', 'Shadow AI 해소', 'AX 변화관리', '랩리워크'],
+    heading: 'AX 성과관리 · 조직문화 변화관리 자문',
+    bullets: [
+      'DOMAIN 하위 체계 03 · 3-KPI 통합 성과관리',
+      '구성원 KPI · AI KPI · 상호작용(DOMAIN) KPI 분리 측정 체계 설계',
+      '기여로 인한 자기 대체 역설 해소 및 Shadow AI 양지화 거버넌스'
+    ]
+  },
+  {
+    path: '/programs/work-redesign',
+    title: '01. AI Work Redesign 파일럿 & 워크숍 (DOMAIN 6단계) | 랩리워크',
+    description: '팀 단위 업무 해체, 과업 4분류, To-Be 워크플로우, 절감 공수 산정과 확산 Playbook까지 완성하는 플래그십 프로그램입니다.',
+    keywords: ['AI Work Redesign', 'DOMAIN 6단계', '과업 4분류', '업무 재설계', '랩리워크'],
+    heading: 'AI Work Redesign 파일럿 & 워크숍 (DOMAIN 6단계)',
+    bullets: [
+      '대상: AX 추진 조직, 현업 팀장 및 실무진, HRD · 변화관리 담당자',
+      '기간: 2일 집중 워크숍 (14H) 또는 8~10주 파일럿',
+      '산출물: 업무 인벤토리, 과업 4분류표, To-Be 워크플로우, 전사 확산 Playbook'
+    ]
+  },
+  {
+    path: '/programs/kpi-governance',
+    title: '02. 구성원–AI 통합 성과관리 & 인력 운영 자문 (3-KPI) | 랩리워크',
+    description: '구성원 KPI·AI KPI·상호작용 KPI 분리 설계와 단일 부서 시범 시연을 통해 합리적 인력 운영 기준을 수립하는 자문 프로그램입니다.',
+    keywords: ['3-KPI', '통합 성과관리', '인력 운영 자문', 'DOMAIN', '랩리워크'],
+    heading: '구성원–AI 통합 성과관리 & 인력 운영 자문 (3대 KPI)',
+    bullets: [
+      '대상: 경영진(CEO·CHO), 인사기획 · 평가보상 · HRD · 조직개발 리더',
+      '기간: 4~12주 자문 및 단일 부서 시범 시연(PoC)',
+      '산출물: 통합 성과관리 개념 구조, 3-KPI 평가 척도, 인력 운영 의사결정 가이드'
+    ]
+  },
+  {
+    path: '/programs/domain-agent-d3',
+    title: '03. 도메인 AI 에이전트 워크플로우 & D3 실전 과정 | 랩리워크',
+    description: '숙련자 판단 기준을 반영한 업무 에이전트 구축과 D3 데이터 기반 1-Page 의사결정 리포트를 완성하는 실전 트랙입니다.',
+    keywords: ['도메인 AI 에이전트', 'D3', 'Data-Driven Decision', '2줄 파이썬', '랩리워크'],
+    heading: '도메인 AI 에이전트 워크플로우 & D3 실전 과정',
+    bullets: [
+      '대상: 현업 실무자, 사업·서비스 기획자, 데이터 기반 보고·의사결정 담당자',
+      '기간: 14~16시간 (2일 집중 또는 PBL 코호트)',
+      '산출물: 맞춤형 AI 에이전트 MVP, 예외 처리 체크리스트, D3 1-Page 인사이트 리포트'
+    ]
+  },
+  {
+    path: '/programs/ax-leadership',
+    title: '04. AX 리더십 · 조직문화 변화관리 & 직무재설계 | 랩리워크',
+    description: 'AI 전환기 심리적 안전감과 Desire 프리즘 기반 잡 크래프팅, 리더 1on1 코칭 가이드를 설계하는 변화관리 솔루션입니다.',
+    keywords: ['AX 리더십', '조직문화 변화관리', '잡 크래프팅', 'Desire 프리즘', '1on1 코칭'],
+    heading: 'AX 리더십 · 조직문화 변화관리 & 직무재설계',
+    bullets: [
+      '대상: 임원, 팀장·중간관리자, 조직문화 · HRD · 사내 변화관리자(CA)',
+      '기간: 1일 집중 (6~8시간) 또는 리더십 코칭 모듈형',
+      '산출물: Desire 프리즘 동기 진단 리포트, AI 협업 그라운드룰, 1on1 가이드북'
+    ]
+  }
+];
+
+function serviceBody(route) {
+  return layout(`
+    <article>
+      <p style="color:#1d4ed8;font-weight:700">Lab Re:work · DOMAIN Solution</p>
+      <h1>${escapeHtml(route.heading)}</h1>
+      <p><strong>${escapeHtml(route.description)}</strong></p>
+      <ul>${route.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('\n')}</ul>
+      <p><a href="/services">전체 서비스 보기</a> · <a href="mailto:${site.email}">도입 문의 (${site.email})</a></p>
+    </article>`);
+}
+
+function serviceSchema(route) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': route.path === '/services' ? 'CollectionPage' : 'Service',
+    name: route.heading,
+    description: route.description,
+    url: `${site.url}${route.path}`,
+    provider: {
+      '@type': 'Organization',
+      name: site.name,
+      alternateName: site.alternateName,
+      url: site.url,
+      email: site.email
+    }
+  };
+}
+
+for (const route of serviceRoutes) {
+  const parentName = route.path.startsWith('/programs/') ? '핵심 프로그램' : '서비스';
+  const parentUrl = route.path.startsWith('/programs/') ? `${site.url}/#programs` : `${site.url}/services`;
+  const crumbs = [
+    { '@type': 'ListItem', position: 1, name: '홈', item: site.url },
+    ...(route.path === '/services'
+      ? [{ '@type': 'ListItem', position: 2, name: '서비스', item: `${site.url}/services` }]
+      : [
+          { '@type': 'ListItem', position: 2, name: parentName, item: parentUrl },
+          { '@type': 'ListItem', position: 3, name: route.heading, item: `${site.url}${route.path}` }
+        ])
+  ];
+  await writeRoute(route.path, injectMeta(shell, route, [
+    jsonScript(serviceSchema(route)),
+    jsonScript({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: crumbs
+    })
+  ], serviceBody(route)));
+}
+
 await writeRoute('/blog', injectMeta(shell, blogPage, [
   jsonScript(blogSchema()),
   jsonScript(breadcrumbSchema(blogPage, '블로그'))
@@ -933,4 +1147,4 @@ for (const post of posts) {
   ], articleBody(post)));
 }
 
-console.log(`Prerendered SEO routes: /blog, /field-notes, ${fieldNotePosts.map(post => post.path).join(', ')}, ${posts.map(post => post.path).join(', ')}`);
+console.log(`Prerendered SEO routes: ${serviceRoutes.map(r => r.path).join(', ')}, /blog, /field-notes, ${fieldNotePosts.map(post => post.path).join(', ')}, ${posts.map(post => post.path).join(', ')}`);

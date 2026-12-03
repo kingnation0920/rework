@@ -1,0 +1,8 @@
+.git
+.vercel
+node_modules
+dist
+coverage
+*.log
+.env*
+genai-organization-change-column.md
