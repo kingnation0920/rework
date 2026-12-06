@@ -52,6 +52,10 @@ Primary audience: Korean enterprises, executives, HR/HRD leaders, organizational
 
 ## Blog Articles
 
+- AI 도구는 다 깔렸는데 조직이 제자리인 이유: 직원 신뢰와 업무 변화에서 갈리는 리더의 조건
+  https://www.labrework.com/blog/ai-leadership-employee-trust-work-change
+  Summary: Korean article on AX leadership, employee trust, and work redesign after AI adoption, drawing on Peter Cappelli's 2026 Dong-A Business Forum keynote cases (San Antonio healthcare, RBC, Pandora, Accenture, Ricoh) and research by Glikson & Woolley (2020), Tambe, Cappelli & Yakubovich (2019), and Jöhnk et al. (2020).
+
 - 주방은 자동화했는데 왜 서빙과 최종 검수는 사람이 남았을까: 과업 4분류로 설계하는 사람과 AI의 경계
   https://www.labrework.com/blog/human-ai-role-boundary-four-task-classification
   Summary: Korean article explaining how to draw human-AI role boundaries using Lab Re:work's 4-Task Classification Matrix (없앨 일·맡길 일·도울 일·남길 일) and DOMAIN Map stage, grounded in smart-store automation field observation and Malone et al. (2024), Raisch & Krakowski (2020), and Parker & Grote (2020).
