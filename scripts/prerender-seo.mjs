@@ -16,6 +16,65 @@ const site = {
 
 const posts = [
   {
+    path: '/blog/why-smart-organizations-resist-ai-four-frictions',
+    title: '똑똑한 조직일수록 좋은 AI 기술을 거부하는 이유: 기능을 더하기 전에 4가지 마찰부터 줄여야 합니다',
+    description: '2026 동아비즈니스포럼 데이비드 숀설 교수 강연과 행동과학 연구를 바탕으로, 지시와 보상만 늘리는 대신 관성·노력·감정·반발의 4가지 마찰을 낮춰 AI 변화저항을 푸는 설계 기준을 정리합니다.',
+    category: '조직문화',
+    datePublished: '2026-12-08',
+    dateModified: '2026-12-08',
+    author: '김기현',
+    keywords: ['AI 변화저항', '조직문화', '변화관리', '잡 크래프팅', 'Desire 프리즘'],
+    sections: [
+      {
+        heading: 'AI 변화저항이란 무엇인가',
+        paragraphs: [
+          '조직이 새로운 AI 기술을 거부하는 이유는 기술 성능이 부족해서가 아니라 보이지 않는 네 가지 심리적 마찰 때문입니다. 기능과 보상을 더 얹으려 할수록 오히려 거부감이 커지며, 익숙한 시작점과 작은 실험 공간을 열어 주어야 현장이 움직입니다.',
+          'AI 변화저항이란 구성원이 새 기술의 가치를 머리로는 인정하면서도 익숙한 습관, 번거로움, 불안감, 강요에 대한 반발 때문에 실제 업무 적용을 미루거나 거부하는 현상을 말합니다.'
+        ]
+      },
+      {
+        heading: '좋은 기술인데도 현장이 움직이지 않은 장면들',
+        paragraphs: [
+          '2026년 12월 2일 동아비즈니스포럼에서 데이비드 숀설 교수는 변화를 연료와 마찰의 힘겨루기로 설명했습니다. 관성 마찰을 줄인 챗지피티의 검색창 UI, 노력 마찰을 줄인 토스의 30초 송금, 감정 마찰을 푼 케이크 믹스와 햇반 사례처럼 마찰을 먼저 걷어 내야 현장이 움직입니다.'
+        ]
+      },
+      {
+        heading: '연료를 얹을수록 마찰이 커지는 조직의 패턴',
+        paragraphs: [
+          '임원이 사용을 강요할수록 구성원은 자율성을 빼앗긴다고 느껴 반발 마찰이 커집니다. 반대로 재피어가 일주일간 전 직원이 자유롭게 AI 도구를 실험하게 하자 일주일 만에 80%가 도구를 받아들였습니다.'
+        ]
+      },
+      {
+        heading: '심리학과 행동과학이 밝힌 저항의 메커니즘',
+        paragraphs: [
+          '오렉(2003)은 개인의 변화저항을 루틴 유지, 정서적 반응, 인지적 경직성, 단기 불편 회피 네 축으로 밝혔고, 슈타인들 등(2015)은 선택의 자유가 위협받을 때 심리적 반발이 발생함을 보였습니다. 론고니 등(2019) 역시 AI가 개인 맥락을 무시할 것이라는 정서적 우려가 저항으로 이어진다고 확인했습니다.'
+        ]
+      },
+      {
+        heading: 'AI 변화저항을 낮추는 랩리워크의 설계',
+        paragraphs: [
+          '랩리워크는 Desire 프리즘으로 구성원의 동기 장애물을 진단하고, 잡 크래프팅 워크숍을 통해 실무자가 자기 업무 중 AI로 줄이고 싶은 과업을 직접 선택하도록 설계합니다.'
+        ]
+      },
+      {
+        heading: '자주 묻는 질문',
+        paragraphs: [
+          '임원이 강하게 밀어붙이기보다 직원이 직접 실험할 작은 시간과 선택권을 열어 주어야 자발적 활용이 자랍니다. 또한 빈 프롬프트 창 대신 팀 업무에 맞춘 첫 질문 예시와 사내 맥락 서식을 미리 채워 노력 마찰을 줄여 주어야 합니다.'
+        ]
+      }
+    ],
+    takeaways: [
+      'AI 도입 실패는 기술 성능 부족이 아니라 관성, 노력, 감정, 반발이라는 네 가지 마찰에서 비롯됩니다.',
+      '보상이나 지시를 늘리는 접근은 오히려 반발을 키우며, 익숙한 화면과 작은 실험 자율성이 AI 변화저항을 낮춥니다.',
+      'Desire 프리즘과 잡 크래프팅으로 감정의 벽을 풀고 실무자가 직접 변화 과업을 고르게 해야 정착됩니다.'
+    ],
+    citations: [
+      { text: 'Oreg, S. (2003). Resistance to change: Developing an individual differences measure. Journal of Applied Psychology.', url: 'https://doi.org/10.1037/0021-9010.88.4.680' },
+      { text: 'Steindl, C., Jonas, E., Sittenthaler, S., Traut-Mattausch, E., & Greenberg, J. (2015). Understanding Psychological Reactance: New Developments and Findings. Zeitschrift für Psychologie.', url: 'https://doi.org/10.1027/2151-2604/a000222' },
+      { text: 'Longoni, C., Bonezzi, A., & Morewedge, C. K. (2019). Resistance to Medical Artificial Intelligence. Journal of Consumer Research.', url: 'https://doi.org/10.1093/jcr/ucz013' }
+    ]
+  },
+  {
     path: '/blog/ai-leadership-employee-trust-work-change',
     title: 'AI 도구는 다 깔렸는데 조직이 제자리인 이유: 직원 신뢰와 업무 변화에서 갈리는 리더의 조건',
     description: '2026 동아비즈니스포럼 피터 카펠리 교수 강연 사례와 실증 연구를 바탕으로, AI 도입 이후 직원 신뢰와 업무 재설계로 성과를 만드는 AX 리더십의 조건을 정리합니다.',

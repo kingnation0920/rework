@@ -45,7 +45,11 @@ function getRecommendedProgramForBlog(slug: string) {
   if (slug === 'ai-era-talent-evaluation-criteria') {
     return CORE_PROGRAMS.find(p => p.slug === 'kpi-governance') || CORE_PROGRAMS[1];
   }
-  if (slug === 'organizational-culture-change-covid-genai' || slug === 'ai-leadership-employee-trust-work-change') {
+  if (
+    slug === 'organizational-culture-change-covid-genai' ||
+    slug === 'ai-leadership-employee-trust-work-change' ||
+    slug === 'why-smart-organizations-resist-ai-four-frictions'
+  ) {
     return CORE_PROGRAMS.find(p => p.slug === 'ax-leadership') || CORE_PROGRAMS[3];
   }
   return CORE_PROGRAMS.find(p => p.slug === 'work-redesign') || CORE_PROGRAMS[0];
