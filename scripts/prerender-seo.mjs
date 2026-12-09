@@ -16,6 +16,65 @@ const site = {
 
 const posts = [
   {
+    path: '/blog/scientific-experimentation-d3-data-driven-decision',
+    title: '직급 높은 사람의 직감과 AI 환각이 만날 때: 과학적 실험으로 바꾸는 데이터 기반 의사결정',
+    description: '2026 동아비즈니스포럼 스테펀 톰키 하버드대 교수 강연과 실증 연구를 바탕으로, 직급자의 직감과 AI 환각에 휘둘리지 않고 반증 가능한 가설과 작은 실험으로 판단하는 데이터 기반 의사결정 원칙을 정리합니다.',
+    category: '성과·리더십',
+    datePublished: '2026-12-10',
+    dateModified: '2026-12-10',
+    author: '김기현',
+    keywords: ['데이터 기반 의사결정', 'D3', '실험문화', '성과·리더십', 'DOMAIN Objectify'],
+    sections: [
+      {
+        heading: '데이터 기반 의사결정이란 무엇인가',
+        paragraphs: [
+          '불확실성이 큰 AI 시대에 과거의 성공 경험이나 그럴듯한 생성 결과만 믿고 큰 결정을 내리면 치명적 오판으로 이어집니다. 성과를 내는 조직은 직감이나 직급 대신 반증 가능한 가설을 세우고 작은 실험으로 현실을 먼저 마주합니다.',
+          '데이터 기반 의사결정이란 경험적 직감이나 막연한 추정에 기대지 않고 반증 가능한 가설과 작은 현장 실험으로 인과관계를 검증해 판단하는 방식을 말합니다.'
+        ]
+      },
+      {
+        heading: '성공한 리더가 상황적 오만에 빠지는 순간',
+        paragraphs: [
+          '2026년 12월 2일 동아비즈니스포럼에서 스테펀 톰키 교수는 JC페니 론 존슨의 상황적 오만과 레고 크누스토르프·콜스의 실험 사례를 대비해 설명했습니다. 레고는 기존 가정을 의심해 부품 복잡도를 절반으로 줄였고, 콜스는 100개 매장 테스트로 매출 영향부터 검증했습니다.'
+        ]
+      },
+      {
+        heading: '가장 높은 연봉자의 의견과 AI 환각의 위험한 결합',
+        paragraphs: [
+          '최고 직급자의 직감(HiPPO)이 AI가 만든 그럴듯한 환각과 결합하면 오판 위험이 커집니다. 아마존 역시 6억 개가 넘는 상품 페이지 개선에 AI를 투입하지만, 효과 검증 체계를 통과해 살아남는 산출물은 약 8%에 불과합니다.'
+        ]
+      },
+      {
+        heading: '실험하는 조직이 더 높은 성과를 낸다는 연구 근거',
+        paragraphs: [
+          '카무포 등(2019)의 무작위 통제 실험은 과학자처럼 가설과 반증 테스트를 거친 창업자가 더 높은 수익을 내고 가망 없는 아이디어를 빨리 접음을 입증했습니다. 코하비 등(2013)과 브린욜프슨 등(2011)의 연구도 대규모 통제 실험과 데이터 기반 의사결정이 생산성과 수익성을 높인다고 확인했습니다.'
+        ]
+      },
+      {
+        heading: '가설을 테스트로 바꾸는 랩리워크의 D3 설계',
+        paragraphs: [
+          '랩리워크는 DOMAIN 6단계의 Objectify 기준과 D3(1-Page 데이터 기반 의사결정) 역량을 결합해, 주장을 반증 가능한 가설 문장으로 바꾸고 작은 실험에서 정보를 건져 올리는 구조를 설계합니다.'
+        ]
+      },
+      {
+        heading: '자주 묻는 질문',
+        paragraphs: [
+          '데이터가 부족한 신사업이나 AI 도입 과제라도 부서 하나나 소수 고객 집단에서 2주만 시범 실험을 돌리면 치명적 가정을 걸러낼 수 있습니다. AI 분석 보고서를 검증할 때는 가정이 틀렸음을 입증할 반증 조건 한 줄부터 적고 원천 수치와 대조해야 합니다.'
+        ]
+      }
+    ],
+    takeaways: [
+      '과거 성공에 기댄 상황적 오만과 최고 직급자의 직감은 AI의 그럴듯한 환각과 만날 때 가장 위험해집니다.',
+      '아마존 사례처럼 AI 산출물도 엄격한 효과 검증을 거쳐야 하며, 테스트는 늘리고 가정은 줄여야 합니다.',
+      'D3와 Objectify 기준으로 반증 가능한 가설을 세우고 작게 실험하는 것이 데이터 기반 의사결정의 출발점입니다.'
+    ],
+    citations: [
+      { text: 'Camuffo, A., Cordova, A., Gambardella, A., & Spina, C. (2019). A Scientific Approach to Entrepreneurial Decision Making: Evidence from a Randomized Control Trial. Management Science.', url: 'https://doi.org/10.1287/mnsc.2018.3249' },
+      { text: 'Kohavi, R., Deng, A., Frasca, B., Walker, T., & Xu, Y. (2013). Online controlled experiments at large scale. ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD).', url: 'https://doi.org/10.1145/2487575.2488217' },
+      { text: 'Brynjolfsson, E., Hitt, L. M., & Kim, H. H. (2011). Strength in Numbers: How Does Data-Driven Decisionmaking Affect Firm Performance? SSRN Electronic Journal.', url: 'https://doi.org/10.2139/ssrn.1819486' }
+    ]
+  },
+  {
     path: '/blog/why-smart-organizations-resist-ai-four-frictions',
     title: '똑똑한 조직일수록 좋은 AI 기술을 거부하는 이유: 기능을 더하기 전에 4가지 마찰부터 줄여야 합니다',
     description: '2026 동아비즈니스포럼 데이비드 숀설 교수 강연과 행동과학 연구를 바탕으로, 지시와 보상만 늘리는 대신 관성·노력·감정·반발의 4가지 마찰을 낮춰 AI 변화저항을 푸는 설계 기준을 정리합니다.',

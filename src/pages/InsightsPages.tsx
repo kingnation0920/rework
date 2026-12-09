@@ -42,6 +42,9 @@ function isStandaloneSubheading(paragraph: string) {
 }
 
 function getRecommendedProgramForBlog(slug: string) {
+  if (slug === 'scientific-experimentation-d3-data-driven-decision') {
+    return CORE_PROGRAMS.find(p => p.slug === 'domain-agent-d3') || CORE_PROGRAMS[2];
+  }
   if (slug === 'ai-era-talent-evaluation-criteria') {
     return CORE_PROGRAMS.find(p => p.slug === 'kpi-governance') || CORE_PROGRAMS[1];
   }

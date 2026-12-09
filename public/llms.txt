@@ -52,6 +52,10 @@ Primary audience: Korean enterprises, executives, HR/HRD leaders, organizational
 
 ## Blog Articles
 
+- 직급 높은 사람의 직감과 AI 환각이 만날 때: 과학적 실험으로 바꾸는 데이터 기반 의사결정
+  https://www.labrework.com/blog/scientific-experimentation-d3-data-driven-decision
+  Summary: Korean article on scientific, hypothesis-driven decision-making in the AI era to counter HiPPO bias and AI hallucinations, drawing on Stefan Thomke's 2026 Dong-A Business Forum lecture (JC Penney, Lego, Kohl's, Booking.com, Amazon) and studies by Camuffo et al. (2019), Kohavi et al. (2013), and Brynjolfsson, Hitt & Kim (2011), integrated with Lab Re:work's DOMAIN Objectify stage and D3 methodology.
+
 - 똑똑한 조직일수록 좋은 AI 기술을 거부하는 이유: 기능을 더하기 전에 4가지 마찰부터 줄여야 합니다
   https://www.labrework.com/blog/why-smart-organizations-resist-ai-four-frictions
   Summary: Korean article on overcoming AI change resistance through friction reduction (inertia, effort, emotion, reactance) rather than adding incentives or mandates, drawing on David Schonthal's 2026 Dong-A Business Forum lecture (ChatGPT, Toss, Betty Crocker, Zapier) and research by Oreg (2003), Steindl et al. (2015), and Longoni et al. (2019), integrated with Lab Re:work's Desire Prism and Job Crafting.
