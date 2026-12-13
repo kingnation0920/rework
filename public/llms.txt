@@ -52,6 +52,10 @@ Primary audience: Korean enterprises, executives, HR/HRD leaders, organizational
 
 ## Blog Articles
 
+- 회의실에서는 모두 고개를 끄덕였는데 AI 전환이 멈추는 이유: 거짓 합의를 깨는 생산적 토론 설계
+  https://www.labrework.com/blog/breaking-false-alignment-true-agreement-ai-culture
+  Summary: Korean article on breaking false alignment in AI transformation meetings through psychological safety and structured 5-step agreement protocols, drawing on BCG Partner Julia Dhar's 2026 Dong-A Business Forum lecture (change distance, paralysis/hyperactivity/tunnel vision, false consensus, affective forecasting error, Abilene paradox) and research by Frazier et al. (2016), Edmondson & Lei (2014), and Ross, Greene & House (1977), integrated with Lab Re:work's DOMAIN Accountable stage and Desire Prism.
+
 - 직급 높은 사람의 직감과 AI 환각이 만날 때: 과학적 실험으로 바꾸는 데이터 기반 의사결정
   https://www.labrework.com/blog/scientific-experimentation-d3-data-driven-decision
   Summary: Korean article on scientific, hypothesis-driven decision-making in the AI era to counter HiPPO bias and AI hallucinations, drawing on Stefan Thomke's 2026 Dong-A Business Forum lecture (JC Penney, Lego, Kohl's, Booking.com, Amazon) and studies by Camuffo et al. (2019), Kohavi et al. (2013), and Brynjolfsson, Hitt & Kim (2011), integrated with Lab Re:work's DOMAIN Objectify stage and D3 methodology.

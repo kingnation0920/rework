@@ -16,6 +16,65 @@ const site = {
 
 const posts = [
   {
+    path: '/blog/breaking-false-alignment-true-agreement-ai-culture',
+    title: '회의실에서는 모두 고개를 끄덕였는데 AI 전환이 멈추는 이유: 거짓 합의를 깨는 생산적 토론 설계',
+    description: '2026 동아비즈니스포럼 줄리아 다 BCG 파트너 강연과 심리적 안전감 연구를 바탕으로, 임원진의 거짓 합의를 넘어 임원과 현장 간 변화 거리를 좁히는 AI 조직문화 5단계 합의 설계를 정리합니다.',
+    category: '조직문화',
+    datePublished: '2026-12-14',
+    dateModified: '2026-12-14',
+    author: '김기현',
+    keywords: ['AI 조직문화', '심리적 안전감', '변화관리', '조직문화', 'DOMAIN Accountable'],
+    sections: [
+      {
+        heading: 'AI 조직문화란 무엇인가',
+        paragraphs: [
+          'AI 전환 회의에서 모두가 고개를 끄덕이고 나와도 실제 현장이 멈춘다면 진정한 합의가 아니라 거짓 정렬 상태일 가능성이 높습니다. 경영진과 직원 사이의 변화 거리를 인정하고 이견을 초기에 문서로 꺼내 다루어야 마비와 과잉활동, 터널시야를 막을 수 있습니다.',
+          'AI 조직문화란 구성원과 리더가 전환의 이유와 목표, 역할 경계에 대해 서로 다른 생각을 숨기지 않고 맞춰 가며 실험을 이어 가는 협업 규범을 말합니다.'
+        ]
+      },
+      {
+        heading: '만장일치 뒤에 숨은 세 갈래 해석',
+        paragraphs: [
+          '2026년 12월 2일 동아비즈니스포럼에서 줄리아 다 BCG 파트너는 대규모 자산 매각을 앞둔 경영진 3분의 2가 전략에 합의했다고 답했지만 두 문장으로 적자 세 갈래로 찢어진 사례를 전했습니다. 거짓 정렬은 조직에 마비, 과잉활동, 터널시야라는 세 가지 병증을 남깁니다.'
+        ]
+      },
+      {
+        heading: '변화 거리를 벌리는 세 가지 심리 함정',
+        paragraphs: [
+          '임원 1,000명과 직원 5,000명을 비교한 조사에서도 임원의 낙관에 비해 현장의 기대감이 낮은 변화 거리가 확인됐습니다. 허위 합의 효과, 정서 예측 오류, 아빌린 역설 세 가지 편향이 회의실의 침묵과 거짓 합의를 만듭니다.'
+        ]
+      },
+      {
+        heading: '심리적 안전감과 허위 합의를 다룬 연구',
+        paragraphs: [
+          '프레이저 등(2016)의 136개 표본 메타분석과 에드먼드슨과 레이(2014)의 연구는 불이익 걱정 없이 이견을 말할 수 있는 심리적 안전감이 정보 공유와 학습 행동, 변화 적응력을 높임을 입증했습니다. 로스 등(1977)의 실험은 확인 절차 없는 회의가 허위 합의 효과를 키우는 메커니즘을 보여 줍니다.'
+        ]
+      },
+      {
+        heading: '거짓 합의를 깨는 랩리워크의 5단계 합의 설계',
+        paragraphs: [
+          '랩리워크는 DOMAIN 6단계의 Accountable 단계에 앞서 질문 범위와 기준 설정, 사전 문서 교환, 투명한 쟁점 토론, 미해결 쟁점 기록, 단일 메시지 전파라는 5단계 합의 프로토콜을 적용합니다.'
+        ]
+      },
+      {
+        heading: '자주 묻는 질문',
+        paragraphs: [
+          '초기 합의 없는 빠른 출발이 뒤에서 마비와 재작업으로 더 큰 지연을 만들므로 기준 설정과 사전 문서 교환이 오히려 실행 속도를 높입니다. 또한 리더가 먼저 모르는 지점과 반대 데이터를 요청하고 Desire 프리즘 같은 구조화된 진단 도구를 활용해야 합니다.'
+        ]
+      }
+    ],
+    takeaways: [
+      '회의실의 겉보기 합의 뒤에 왜·무엇을·어떻게의 해석이 갈리면 마비, 과잉활동, 터널시야가 발생합니다.',
+      '허위 합의 효과와 정서 예측 오류, 임원과 직원의 변화 거리를 넘으려면 문서 기반 사전 의견 교환과 건강한 토론이 필수입니다.',
+      '심리적 안전감을 바탕으로 한 5단계 합의와 Accountable 경계 설정이 지속 가능한 AI 조직문화를 만듭니다.'
+    ],
+    citations: [
+      { text: 'Frazier, M. L., Fainshmidt, S., Klinger, R. L., Pezeshkan, A., & Vracheva, V. (2016). Psychological Safety: A Meta-Analytic Review and Extension. Personnel Psychology.', url: 'https://doi.org/10.1111/peps.12183' },
+      { text: 'Edmondson, A. C., & Lei, Z. (2014). Psychological Safety: The History, Renaissance, and Future of an Interpersonal Construct. Annual Review of Organizational Psychology and Organizational Behavior.', url: 'https://doi.org/10.1146/annurev-orgpsych-031413-091305' },
+      { text: 'Ross, L., Greene, D., & House, P. (1977). The "false consensus effect": An egocentric bias in social perception and attribution processes. Journal of Experimental Social Psychology.', url: 'https://doi.org/10.1016/0022-1031(77)90049-x' }
+    ]
+  },
+  {
     path: '/blog/scientific-experimentation-d3-data-driven-decision',
     title: '직급 높은 사람의 직감과 AI 환각이 만날 때: 과학적 실험으로 바꾸는 데이터 기반 의사결정',
     description: '2026 동아비즈니스포럼 스테펀 톰키 하버드대 교수 강연과 실증 연구를 바탕으로, 직급자의 직감과 AI 환각에 휘둘리지 않고 반증 가능한 가설과 작은 실험으로 판단하는 데이터 기반 의사결정 원칙을 정리합니다.',
