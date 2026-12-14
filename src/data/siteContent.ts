@@ -767,12 +767,12 @@ export const ROUTE_META: Record<string, { title: string; description: string }> 
     description: 'AI 전환기 심리적 안전감과 Desire 프리즘 기반 잡 크래프팅, 리더 1on1 코칭 가이드를 설계하는 변화관리 솔루션입니다.'
   },
   '/blog': {
-    title: '조직문화 인사이트 | 랩리워크 블로그',
-    description: '잡 크래프팅, 조직문화, AX 전환, 인재 평가, 워크 리디자인에 관한 연구 기반 칼럼과 사례 해설을 제공하는 랩리워크 블로그입니다.'
+    title: 'AX 연구 · 현장 인사이트 | 랩리워크',
+    description: '워크 리디자인, 인재 평가 기준, 조직문화, 잡 크래프팅에 관한 연구 칼럼과 강의·기업 워크숍 현장 기록을 한곳에 모은 랩리워크 인사이트입니다.'
   },
   '/field-notes': {
-    title: '현장 인사이트 | 강의 현장 · 학회 발표 · 기업 워크숍 - 랩리워크',
-    description: '랩리워크의 강의 현장, 학회·논문 발표, 기업 워크숍, 교육 운영 사례를 기록하는 현장 인사이트 게시판입니다.'
+    title: 'AX 연구 · 현장 인사이트 | 랩리워크',
+    description: '워크 리디자인, 인재 평가 기준, 조직문화, 잡 크래프팅에 관한 연구 칼럼과 강의·기업 워크숍 현장 기록을 한곳에 모은 랩리워크 인사이트입니다.'
   },
   '/field-notes/kpc-ai-job-redesign-agent-course': {
     title: 'AI 시대의 직무재설계와 AI 에이전트 활용 과정 안내 | 랩리워크',

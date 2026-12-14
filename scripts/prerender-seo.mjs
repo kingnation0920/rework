@@ -741,35 +741,9 @@ const posts = [
 
 const blogPage = {
   path: '/blog',
-  title: '조직문화 인사이트 | 랩리워크 블로그',
-  description: '잡 크래프팅, 조직문화, AX 전환, 리더십에 관한 실무 가이드와 사례 연구를 제공하는 랩리워크 블로그입니다.'
+  title: 'AX 연구 · 현장 인사이트 | 랩리워크',
+  description: '워크 리디자인, 인재 평가 기준, 조직문화, 잡 크래프팅에 관한 연구 칼럼과 강의·기업 워크숍 현장 기록을 한곳에 모은 랩리워크 인사이트입니다.'
 };
-
-const fieldNotesPage = {
-  path: '/field-notes',
-  title: '현장 인사이트 | 강의 현장 · 학회 발표 · 기업 워크숍 - 랩리워크',
-  description: '랩리워크의 강의 현장, 학회·논문 발표, 기업 워크숍, 교육 운영 사례를 기록하는 현장 인사이트 게시판입니다.',
-  keywords: ['현장 인사이트', '강의 현장', '학회 발표', '논문 발표', '기업 워크숍', '교육 운영 사례', 'AI HRD 교육', '조직문화 워크숍']
-};
-
-const fieldNoteCategories = [
-  {
-    name: '강의 현장',
-    description: '생성형 AI, 조직문화, 리더십, 잡 크래프팅 교육이 실제 현장에서 어떻게 진행되는지 기록합니다.'
-  },
-  {
-    name: '학회·논문 발표',
-    description: '학술대회 발표, 논문 발표, 연구 기반 인사이트 공유 활동을 정리합니다.'
-  },
-  {
-    name: '기업 워크숍',
-    description: '기업과 기관의 문제를 다룬 워크숍, 퍼실리테이션, 변화관리 세션의 현장 기록입니다.'
-  },
-  {
-    name: '교육 운영 사례',
-    description: '교육 과정 설계, 운영 방식, 참여자 반응, 후속 적용 과정을 사례 중심으로 남깁니다.'
-  }
-];
 
 const fieldNotePosts = [
   {
@@ -992,7 +966,8 @@ function articleBody(post) {
 }
 
 function blogBody() {
-  const cards = posts.map(post => `
+  const allEntries = [...posts, ...fieldNotePosts].sort((a, b) => b.datePublished.localeCompare(a.datePublished));
+  const cards = allEntries.map(post => `
     <article>
       <p style="color:#2563eb;font-weight:700">${escapeHtml(post.category)} · ${escapeHtml(post.datePublished)}</p>
       <h2><a href="${post.path}">${escapeHtml(post.title)}</a></h2>
@@ -1000,32 +975,9 @@ function blogBody() {
     </article>`).join('\n');
 
   return layout(`
-    <h1>조직문화 인사이트</h1>
+    <h1>AX 연구 · 현장 인사이트</h1>
     <p>${escapeHtml(blogPage.description)}</p>
     ${cards}`);
-}
-
-function fieldNotesBody() {
-  const categories = fieldNoteCategories.map(category => `
-    <article>
-      <p style="color:#2563eb;font-weight:700">현장 인사이트</p>
-      <h2>${escapeHtml(category.name)}</h2>
-      <p>${escapeHtml(category.description)}</p>
-    </article>`).join('\n');
-  const postCards = fieldNotePosts.map(post => `
-    <article>
-      <p style="color:#2563eb;font-weight:700">${escapeHtml(post.category)} · ${escapeHtml(post.datePublished)}</p>
-      <h2><a href="${post.path}">${escapeHtml(post.title)}</a></h2>
-      <p>${escapeHtml(post.description)}</p>
-    </article>`).join('\n');
-
-  return layout(`
-    <h1>현장 인사이트</h1>
-    <p>${escapeHtml(fieldNotesPage.description)}</p>
-    <h2>최근 현장 기록</h2>
-    ${postCards}
-    <h2>카테고리</h2>
-    ${categories}`);
 }
 
 function fieldNotePostBody(post) {
@@ -1088,38 +1040,6 @@ function articleSchema(post) {
   };
 }
 
-function fieldNotesSchema() {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    name: fieldNotesPage.title,
-    description: fieldNotesPage.description,
-    url: `${site.url}${fieldNotesPage.path}`,
-    inLanguage: 'ko-KR',
-    publisher: {
-      '@type': 'Organization',
-      name: site.name,
-      alternateName: site.alternateName,
-      url: site.url,
-      email: site.email
-    },
-    about: fieldNotesPage.keywords.map(keyword => ({ '@type': 'Thing', name: keyword })),
-    hasPart: [
-      ...fieldNotePosts.map(post => ({
-        '@type': 'Article',
-        headline: post.title,
-        url: `${site.url}${post.path}`,
-        datePublished: post.datePublished
-      })),
-      ...fieldNoteCategories.map(category => ({
-        '@type': 'CreativeWork',
-        name: category.name,
-        description: category.description
-      }))
-    ]
-  };
-}
-
 function fieldNotePostSchema(post) {
   const canonical = `${site.url}${post.path}`;
   const images = [
@@ -1156,30 +1076,20 @@ function fieldNotePostSchema(post) {
   };
 }
 
-function fieldNotesBreadcrumbSchema() {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: '홈', item: site.url },
-      { '@type': 'ListItem', position: 2, name: '현장 인사이트', item: `${site.url}${fieldNotesPage.path}` }
-    ]
-  };
-}
-
 function breadcrumbSchema(route, label) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: '홈', item: site.url },
-      { '@type': 'ListItem', position: 2, name: '블로그', item: `${site.url}/blog` },
+      { '@type': 'ListItem', position: 2, name: '인사이트', item: `${site.url}/blog` },
       ...(route.path === '/blog' ? [] : [{ '@type': 'ListItem', position: 3, name: label, item: `${site.url}${route.path}` }])
     ]
   };
 }
 
 function blogSchema() {
+  const allEntries = [...posts, ...fieldNotePosts].sort((a, b) => b.datePublished.localeCompare(a.datePublished));
   return {
     '@context': 'https://schema.org',
     '@type': 'Blog',
@@ -1192,7 +1102,7 @@ function blogSchema() {
       name: site.name,
       url: site.url
     },
-    blogPost: posts.map(post => ({
+    blogPost: allEntries.map(post => ({
       '@type': 'BlogPosting',
       headline: post.title,
       url: `${site.url}${post.path}`,
@@ -1358,13 +1268,8 @@ for (const route of serviceRoutes) {
 
 await writeRoute('/blog', injectMeta(shell, blogPage, [
   jsonScript(blogSchema()),
-  jsonScript(breadcrumbSchema(blogPage, '블로그'))
+  jsonScript(breadcrumbSchema(blogPage, '인사이트'))
 ], blogBody()));
-
-await writeRoute('/field-notes', injectMeta(shell, fieldNotesPage, [
-  jsonScript(fieldNotesSchema()),
-  jsonScript(fieldNotesBreadcrumbSchema())
-], fieldNotesBody()));
 
 for (const post of fieldNotePosts) {
   await writeRoute(post.path, injectMeta(shell, post, [
@@ -1374,7 +1279,7 @@ for (const post of fieldNotePosts) {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: '홈', item: site.url },
-        { '@type': 'ListItem', position: 2, name: '현장 인사이트', item: `${site.url}/field-notes` },
+        { '@type': 'ListItem', position: 2, name: '인사이트', item: `${site.url}/blog` },
         { '@type': 'ListItem', position: 3, name: post.title, item: `${site.url}${post.path}` }
       ]
     })
@@ -1388,4 +1293,4 @@ for (const post of posts) {
   ], articleBody(post)));
 }
 
-console.log(`Prerendered SEO routes: ${serviceRoutes.map(r => r.path).join(', ')}, /blog, /field-notes, ${fieldNotePosts.map(post => post.path).join(', ')}, ${posts.map(post => post.path).join(', ')}`);
+console.log(`Prerendered SEO routes: ${serviceRoutes.map(r => r.path).join(', ')}, /blog, ${fieldNotePosts.map(post => post.path).join(', ')}, ${posts.map(post => post.path).join(', ')}`);

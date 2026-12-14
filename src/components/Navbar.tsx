@@ -11,8 +11,7 @@ const NAV_LINKS = [
   { label: 'DOMAIN 솔루션', href: '/#methodology' },
   { label: '핵심 프로그램', href: '/#programs' },
   { label: '전문가', href: '/#experts' },
-  { label: '인사이트', href: '/blog' },
-  { label: '현장 기록', href: '/field-notes' }
+  { label: '인사이트', href: '/blog' }
 ];
 
 export default function Navbar({ isMenuOpen, setIsMenuOpen }: NavbarProps) {

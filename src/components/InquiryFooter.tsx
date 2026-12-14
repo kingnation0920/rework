@@ -97,8 +97,7 @@ export default function InquiryFooter() {
           </div>
           <div className="flex flex-wrap items-center gap-6">
             <a href="/services" className="hover:text-white transition-colors py-1">서비스</a>
-            <a href="/blog" className="hover:text-white transition-colors py-1">블로그</a>
-            <a href="/field-notes" className="hover:text-white transition-colors py-1">현장 인사이트</a>
+            <a href="/blog" className="hover:text-white transition-colors py-1">인사이트</a>
             <span>© {new Date().getFullYear()} Lab Re:work. All rights reserved.</span>
           </div>
         </div>

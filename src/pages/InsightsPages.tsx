@@ -6,17 +6,29 @@ import {
   BlogPost,
   CONTACT_EMAIL,
   CORE_PROGRAMS,
-  FIELD_NOTE_CATEGORIES,
   FIELD_NOTE_POSTS,
   getBlogPost,
   getFieldNotePost
 } from '../data/siteContent';
 
-const BLOG_FILTERS = ['전체', 'AI HRD', '조직문화', '워크 리디자인', '성과·리더십'] as const;
-type BlogFilter = (typeof BLOG_FILTERS)[number];
+const INSIGHT_FILTERS = ['전체', 'AI HRD', '조직문화', '워크 리디자인', '성과·리더십', '현장 기록'] as const;
+type InsightFilter = (typeof INSIGHT_FILTERS)[number];
 
-function matchesBlogFilter(post: BlogPost, filter: BlogFilter) {
-  if (filter === '전체') return true;
+type InsightCardItem = {
+  kind: 'blog' | 'field-note';
+  slug: string;
+  href: string;
+  title: string;
+  description: string;
+  category: string;
+  date: string;
+  meta: string;
+  tags: string[];
+  cta: string;
+  blogPost?: BlogPost;
+};
+
+function matchesBlogFilter(post: BlogPost, filter: Exclude<InsightFilter, '전체' | '현장 기록'>) {
   if (filter === 'AI HRD') return post.category === 'AI HRD';
   if (filter === '조직문화') return post.category === '조직문화' || post.tags.includes('조직문화');
   if (filter === '워크 리디자인') {
@@ -32,6 +44,49 @@ function matchesBlogFilter(post: BlogPost, filter: BlogFilter) {
     );
   }
   return true;
+}
+
+const UNIFIED_INSIGHT_ITEMS: InsightCardItem[] = [
+  ...BLOG_POSTS.map<InsightCardItem>(post => ({
+    kind: 'blog',
+    slug: post.slug,
+    href: `/blog/${post.slug}`,
+    title: post.title,
+    description: post.description,
+    category: post.category,
+    date: post.date,
+    meta: `${post.readTime} 읽기`,
+    tags: post.tags,
+    cta: '글 읽기',
+    blogPost: post
+  })),
+  ...FIELD_NOTE_POSTS.map<InsightCardItem>(note => ({
+    kind: 'field-note',
+    slug: note.slug,
+    href: `/field-notes/${note.slug}`,
+    title: note.title,
+    description: note.description,
+    category: note.category,
+    date: note.date,
+    meta: note.location,
+    tags: note.tags,
+    cta: '현장 기록 보기'
+  }))
+].sort((a, b) => b.date.localeCompare(a.date));
+
+function getItemsForFilter(filter: InsightFilter): InsightCardItem[] {
+  if (filter === '전체') return UNIFIED_INSIGHT_ITEMS;
+  if (filter === '현장 기록') return UNIFIED_INSIGHT_ITEMS.filter(item => item.kind === 'field-note');
+  return UNIFIED_INSIGHT_ITEMS.filter(item => item.kind === 'blog' && item.blogPost && matchesBlogFilter(item.blogPost, filter));
+}
+
+function getInitialInsightFilter(initialFilter?: InsightFilter): InsightFilter {
+  if (initialFilter) return initialFilter;
+  if (typeof window !== 'undefined') {
+    const tab = new URLSearchParams(window.location.search).get('tab');
+    if (tab === 'field-notes' || tab === '현장 기록') return '현장 기록';
+  }
+  return '전체';
 }
 
 function isStandaloneSubheading(paragraph: string) {
@@ -59,23 +114,26 @@ function getRecommendedProgramForBlog(slug: string) {
   return CORE_PROGRAMS.find(p => p.slug === 'work-redesign') || CORE_PROGRAMS[0];
 }
 
-export function BlogPage() {
-  const [activeFilter, setActiveFilter] = useState<BlogFilter>('전체');
-  const filteredPosts = BLOG_POSTS.filter(post => matchesBlogFilter(post, activeFilter));
+export function BlogPage({ initialFilter }: { initialFilter?: InsightFilter } = {}) {
+  const [activeFilter, setActiveFilter] = useState<InsightFilter>(() => getInitialInsightFilter(initialFilter));
+  const filteredItems = getItemsForFilter(activeFilter);
 
   return (
     <PageShell>
       <section className="pt-36 pb-16 px-6 bg-[#0F172A] text-white border-b border-slate-800">
         <div className="max-w-6xl mx-auto">
-          <p className="font-mono-tabular text-xs font-bold uppercase tracking-[0.16em] text-blue-400">INSIGHTS · BLOG</p>
-          <h1 className="mt-3 text-4xl md:text-6xl font-extrabold tracking-tight text-white">연구 기반 AX · 조직문화 인사이트</h1>
+          <p className="font-mono-tabular text-xs font-bold uppercase tracking-[0.16em] text-blue-400">
+            INSIGHTS · RESEARCH &amp; FIELD
+          </p>
+          <h1 className="mt-3 text-4xl md:text-6xl font-extrabold tracking-tight text-white">AX 연구 · 현장 인사이트</h1>
           <p className="mt-5 text-lg md:text-xl text-slate-300 max-w-3xl leading-relaxed">
-            워크 리디자인, 인재 평가 기준, 조직문화, 잡 크래프팅에 관한 학술 연구와 현장 사례 해설을 정리했습니다.
+            워크 리디자인, 인재 평가 기준, 조직문화에 관한 연구 칼럼과 강의·기업 워크숍 현장 기록을 한곳에 모았습니다.
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-2.5" role="group" aria-label="블로그 주제 필터">
-            {BLOG_FILTERS.map(filter => {
+          <div className="mt-8 flex flex-wrap gap-2.5" role="group" aria-label="인사이트 주제 필터">
+            {INSIGHT_FILTERS.map(filter => {
               const selected = activeFilter === filter;
+              const count = getItemsForFilter(filter).length;
               return (
                 <button
                   key={filter}
@@ -88,7 +146,8 @@ export function BlogPage() {
                       : 'bg-[#1E293B] border-[#334155] text-slate-300 hover:text-white hover:border-slate-500'
                   }`}
                 >
-                  {filter}
+                  <span>{filter}</span>{' '}
+                  <span className="font-mono-tabular opacity-80">{count}</span>
                 </button>
               );
             })}
@@ -98,24 +157,31 @@ export function BlogPage() {
 
       <section className="py-16 px-6 max-w-6xl mx-auto">
         <div className="grid gap-7 md:grid-cols-2">
-          {filteredPosts.map(post => (
+          {filteredItems.map(item => (
             <a
-              key={post.slug}
-              href={`/blog/${post.slug}`}
+              key={`${item.kind}-${item.slug}`}
+              href={item.href}
               className="group bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md hover:border-[#1D4ED8] transition-all flex flex-col justify-between"
             >
               <div>
-                <div className="flex flex-wrap items-center gap-3 text-xs text-[#64748B]">
-                  <span className="font-bold text-[#1D4ED8] uppercase">{post.category}</span>
-                  <span className="font-mono-tabular">{post.date}</span>
-                  <span>{post.readTime} 읽기</span>
+                <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#64748B]">
+                  {item.kind === 'field-note' ? (
+                    <>
+                      <span className="bg-[#0F172A] text-white px-2 py-0.5 rounded font-bold">현장 기록</span>
+                      <span className="font-bold text-[#1D4ED8]">{item.category}</span>
+                    </>
+                  ) : (
+                    <span className="font-bold text-[#1D4ED8] uppercase">{item.category}</span>
+                  )}
+                  <span className="font-mono-tabular">{item.date}</span>
+                  <span>{item.meta}</span>
                 </div>
                 <h2 className="mt-4 text-2xl font-extrabold text-[#0F172A] leading-snug group-hover:text-[#1D4ED8] transition-colors">
-                  {post.title}
+                  {item.title}
                 </h2>
-                <p className="mt-3 text-sm md:text-base text-[#334155] leading-relaxed">{post.description}</p>
+                <p className="mt-3 text-sm md:text-base text-[#334155] leading-relaxed">{item.description}</p>
                 <div className="mt-5 flex flex-wrap gap-1.5">
-                  {post.tags.slice(0, 4).map(tag => (
+                  {item.tags.slice(0, 4).map(tag => (
                     <span key={tag} className="text-xs font-medium bg-[#EFF6FF] text-[#1D4ED8] px-2.5 py-1 rounded">
                       {tag}
                     </span>
@@ -123,7 +189,7 @@ export function BlogPage() {
                 </div>
               </div>
               <span className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#1D4ED8]">
-                글 읽기 <ArrowRight size={16} aria-hidden="true" />
+                {item.cta} <ArrowRight size={16} aria-hidden="true" />
               </span>
             </a>
           ))}
@@ -145,7 +211,7 @@ export function BlogPostPage({ path }: { path: string }) {
       <section className="pt-36 pb-14 px-6 bg-[#0F172A] text-white border-b border-slate-800">
         <div className="max-w-3xl mx-auto">
           <a href="/blog" className="inline-flex items-center gap-2 text-sm text-blue-300 hover:text-white font-semibold mb-7">
-            ← 블로그 목록으로
+            ← 인사이트 목록으로
           </a>
           <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400">
             <span className="font-bold text-blue-300 uppercase">{post.category}</span>
@@ -254,112 +320,6 @@ export function BlogPostPage({ path }: { path: string }) {
   );
 }
 
-export function FieldNotesPage() {
-  const [selectedCategory, setSelectedCategory] = useState<string>('전체');
-  const filterOptions = ['전체', ...FIELD_NOTE_CATEGORIES.map(c => c.name)];
-  const filteredNotes =
-    selectedCategory === '전체'
-      ? FIELD_NOTE_POSTS
-      : FIELD_NOTE_POSTS.filter(post => post.category === selectedCategory);
-
-  return (
-    <PageShell>
-      <section className="pt-36 pb-16 px-6 bg-[#0F172A] text-white border-b border-slate-800">
-        <div className="max-w-6xl mx-auto">
-          <p className="font-mono-tabular text-xs font-bold uppercase tracking-[0.16em] text-blue-400">FIELD NOTES</p>
-          <h1 className="mt-3 text-4xl md:text-6xl font-extrabold tracking-tight text-white">강의 · 기업 워크숍 현장 기록</h1>
-          <p className="mt-5 text-lg md:text-xl text-slate-300 max-w-3xl leading-relaxed">
-            강의 현장, 기업 워크숍, 학회·논문 발표, 교육 운영 사례를 통해 랩리워크가 현장에서 어떻게 변화를 설계하는지 기록합니다.
-          </p>
-
-          <div className="mt-8 flex flex-wrap gap-2.5" role="group" aria-label="현장 기록 카테고리 필터">
-            {filterOptions.map(option => {
-              const selected = selectedCategory === option;
-              return (
-                <button
-                  key={option}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => setSelectedCategory(option)}
-                  className={`px-4 py-2 rounded-lg text-sm font-bold min-h-[44px] border transition-colors ${
-                    selected
-                      ? 'bg-[#1D4ED8] border-blue-400 text-white'
-                      : 'bg-[#1E293B] border-[#334155] text-slate-300 hover:text-white hover:border-slate-500'
-                  }`}
-                >
-                  {option}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 px-6 max-w-6xl mx-auto">
-        {filteredNotes.length > 0 ? (
-          <div className="grid gap-7 md:grid-cols-2">
-            {filteredNotes.map(post => (
-              <a
-                key={post.slug}
-                href={`/field-notes/${post.slug}`}
-                className="group bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md hover:border-[#1D4ED8] transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex flex-wrap items-center gap-3 text-xs text-[#64748B]">
-                    <span className="font-bold text-[#1D4ED8]">{post.category}</span>
-                    <span className="font-mono-tabular">{post.date}</span>
-                    <span>{post.location}</span>
-                  </div>
-                  <h2 className="mt-4 text-2xl font-extrabold text-[#0F172A] leading-snug group-hover:text-[#1D4ED8] transition-colors">
-                    {post.title}
-                  </h2>
-                  <p className="mt-3 text-sm md:text-base text-[#334155] leading-relaxed">{post.description}</p>
-                  <div className="mt-5 flex flex-wrap gap-1.5">
-                    {post.tags.slice(0, 4).map(tag => (
-                      <span key={tag} className="text-xs font-medium bg-[#EFF6FF] text-[#1D4ED8] px-2.5 py-1 rounded">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <span className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#1D4ED8]">
-                  현장 기록 보기 <ArrowRight size={16} aria-hidden="true" />
-                </span>
-              </a>
-            ))}
-          </div>
-        ) : (
-          <div className="bg-white border border-slate-200 rounded-2xl p-10 text-center">
-            <p className="text-base font-bold text-[#0F172A]">‘{selectedCategory}’ 카테고리의 공개 현장 기록을 정리 중입니다.</p>
-            <p className="mt-2 text-sm text-[#64748B]">전체 보기를 선택하시면 공개된 모든 현장 기록을 확인하실 수 있습니다.</p>
-            <button
-              type="button"
-              onClick={() => setSelectedCategory('전체')}
-              className="mt-5 inline-flex items-center justify-center bg-[#1D4ED8] text-white text-sm font-bold px-5 py-2.5 rounded-lg min-h-[44px] hover:bg-[#1E40AF] transition-colors"
-            >
-              전체 현장 기록 보기
-            </button>
-          </div>
-        )}
-
-        <div className="mt-14 rounded-2xl border border-blue-200 bg-[#EFF6FF] p-8 md:p-10">
-          <h2 className="text-2xl font-extrabold text-[#0F172A]">맞춤형 워크숍 및 강연 문의</h2>
-          <p className="mt-3 text-[#334155] leading-relaxed max-w-3xl">
-            기관과 기업의 현장 맥락에 맞춘 AI 직무 재설계, D3 데이터 의사결정, 리더십 변화관리 교육 문의를 받고 있습니다.
-          </p>
-          <a
-            href={`mailto:${CONTACT_EMAIL}`}
-            className="mt-6 inline-flex items-center justify-center gap-2 bg-[#1D4ED8] text-white px-6 py-3 rounded-lg font-bold hover:bg-[#1E40AF] min-h-[44px] transition-colors"
-          >
-            <Mail size={18} aria-hidden="true" />
-            <span>현장 교육 문의하기</span>
-          </a>
-        </div>
-      </section>
-    </PageShell>
-  );
-}
-
 export function FieldNotePostPage({ path }: { path: string }) {
   const post = getFieldNotePost(path);
 
@@ -374,8 +334,8 @@ export function FieldNotePostPage({ path }: { path: string }) {
     <PageShell>
       <section className="pt-36 pb-14 px-6 bg-[#0F172A] text-white border-b border-slate-800">
         <div className="max-w-4xl mx-auto">
-          <a href="/field-notes" className="inline-flex items-center gap-2 text-sm text-blue-300 hover:text-white font-semibold mb-7">
-            ← 현장 인사이트 목록으로
+          <a href="/blog?tab=field-notes" className="inline-flex items-center gap-2 text-sm text-blue-300 hover:text-white font-semibold mb-7">
+            ← 인사이트 목록으로
           </a>
           <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400">
             <span className="font-bold text-blue-300">{post.category}</span>

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, ArrowUpRight, ChevronDown, BookOpen, Compass } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, BookOpen } from 'lucide-react';
 import { motion } from 'motion/react';
 import TraineeDemoPage from './TraineeDemoPage';
 import SheetGalleryDemoPage from './SheetGalleryDemoPage';
@@ -14,7 +14,7 @@ import InquiryFooter from './components/InquiryFooter';
 import { NotFoundPage } from './components/PageShell';
 import { ServicesPage, ServiceDetailPage } from './pages/ServicesPages';
 import { ProgramDetailPage } from './pages/ProgramDetailPage';
-import { BlogPage, BlogPostPage, FieldNotesPage, FieldNotePostPage } from './pages/InsightsPages';
+import { BlogPage, BlogPostPage, FieldNotePostPage } from './pages/InsightsPages';
 import {
   HERO_METRICS,
   TRACK_RECORD,
@@ -80,7 +80,7 @@ export default function App() {
   if (typeof window !== 'undefined' && isWorkAppLocation(window.location)) return <WorkApp />;
   if (path === '/services') return <ServicesPage />;
   if (path === '/blog') return <BlogPage />;
-  if (path === '/field-notes') return <FieldNotesPage />;
+  if (path === '/field-notes') return <BlogPage initialFilter="현장 기록" />;
   if (path.startsWith('/programs/')) return <ProgramDetailPage path={path} />;
   if (path.startsWith('/field-notes/')) return <FieldNotePostPage path={path} />;
   if (path.startsWith('/blog/')) return <BlogPostPage path={path} />;
@@ -192,14 +192,7 @@ export default function App() {
                 className="inline-flex items-center gap-2 bg-white border border-slate-200 hover:border-[#1D4ED8] text-[#0F172A] text-sm font-bold px-4 py-2.5 rounded-lg min-h-[44px] transition-colors"
               >
                 <BookOpen size={16} className="text-[#1D4ED8]" aria-hidden="true" />
-                <span>블로그 전체 ({BLOG_POSTS.length})</span>
-              </a>
-              <a
-                href="/field-notes"
-                className="inline-flex items-center gap-2 bg-white border border-slate-200 hover:border-[#1D4ED8] text-[#0F172A] text-sm font-bold px-4 py-2.5 rounded-lg min-h-[44px] transition-colors"
-              >
-                <Compass size={16} className="text-[#1D4ED8]" aria-hidden="true" />
-                <span>현장 기록 ({FIELD_NOTE_POSTS.length})</span>
+                <span>인사이트 전체 ({BLOG_POSTS.length + FIELD_NOTE_POSTS.length})</span>
               </a>
             </div>
           </div>
