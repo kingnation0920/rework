@@ -47,6 +47,10 @@ Primary audience: Korean enterprises, executives, HR/HRD leaders, organizational
 
 ## Blog Articles
 
+- AI가 사람보다 조금 못해도 써야 하는 업무와 절대 넘기면 안 되는 업무: 오류 비용으로 짜는 AI 직무재설계
+  https://www.labrework.com/blog/ai-job-redesign-four-quadrant-error-cost-matrix
+  Summary: Korean article on task-level AI job redesign based on explicit data availability and cost of errors (4-quadrant matrix: No regrets, Quality control, Creative generalist selection, Human-first), drawing on Andy Wu's 2026 Dong-A Business Forum keynote (natural language interface, Ryanair vs British Airways, Hollywood producer analogy, Circle of Accountability, Blockbuster, data centralization) and research by Eloundou et al. (2024), Dahl et al. (2024), and Brynjolfsson, Li & Raymond (2025).
+
 - 회의실에서는 모두 고개를 끄덕였는데 AI 전환이 멈추는 이유: 거짓 합의를 깨는 생산적 토론 설계
   https://www.labrework.com/blog/breaking-false-alignment-true-agreement-ai-culture
   Summary: Korean article on breaking false alignment in AI transformation meetings through psychological safety and structured 5-step agreement protocols, drawing on BCG Partner Julia Dhar's 2026 Dong-A Business Forum lecture (change distance, paralysis/hyperactivity/tunnel vision, false consensus, affective forecasting error, Abilene paradox) and research by Frazier et al. (2016), Edmondson & Lei (2014), and Ross, Greene & House (1977), integrated with Lab Re:work's DOMAIN Accountable stage and Desire Prism.

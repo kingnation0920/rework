@@ -16,6 +16,65 @@ const site = {
 
 const posts = [
   {
+    path: '/blog/ai-job-redesign-four-quadrant-error-cost-matrix',
+    title: 'AI가 사람보다 조금 못해도 써야 하는 업무와 절대 넘기면 안 되는 업무: 오류 비용으로 짜는 AI 직무재설계',
+    description: '2026 동아비즈니스포럼 앤디 우 하버드대 교수 기조강연과 실증 연구를 바탕으로, 오류 비용과 데이터 유무에 따른 4분면 과업 배치 및 AI 직무재설계 기준을 정리합니다.',
+    category: '워크 리디자인',
+    datePublished: '2026-12-16',
+    dateModified: '2026-12-16',
+    author: '김기현',
+    keywords: ['AI 직무재설계', '워크 리디자인', '과업 4분류', '데이터 중앙화', 'DOMAIN 6단계'],
+    sections: [
+      {
+        heading: 'AI 직무재설계란 무엇인가',
+        paragraphs: [
+          '생성형 AI를 도입하고도 이익이 늘지 않는 조직은 도구 성능이 아니라 누가 어떤 과업을 맡을지 기준이 빠져 있기 때문입니다. 산출물 품질이 사람보다 다소 낮아지더라도 비용과 시간을 크게 아낄 수 있는 업무와, 오류 비용이 커서 사람이 반드시 지켜야 할 업무를 가르는 과업 단위 재설계가 필요합니다.',
+          'AI 직무재설계란 직원 한 사람의 직함을 뭉뚱그려 보지 않고 업무를 개별 과업으로 쪼갠 뒤, 데이터 보유 여부와 오류 비용을 기준으로 AI와 사람의 역할 경계를 다시 짜는 과정을 말합니다.'
+        ]
+      },
+      {
+        heading: '품질이 조금 낮아져도 AI가 가치를 만드는 조건',
+        paragraphs: [
+          '2026년 12월 2일 동아비즈니스포럼 기조강연에서 하버드경영대학원 앤디 우 교수는 자연어 인터페이스 전환과 함께 전략의 핵심인 품질·비용 격차를 짚었습니다. 라이언에어 사례처럼 산출물 품질이 다소 낮아지더라도 비용과 시간을 크게 아낄 수 있으면 가치가 커지는 영역이 있고, 반대로 치명적 오류가 발생하는 영역도 있습니다.'
+        ]
+      },
+      {
+        heading: '오류 비용과 데이터로 나누는 4분면 과업 배치',
+        paragraphs: [
+          '명시적 데이터 유무와 오류 비용의 높낮이로 과업을 나누면 AI 에이전트 전담 영역, 전문가 검수 영역, 제너럴리스트 선택 영역, 사람 우선 영역으로 구분됩니다. 또한 남의 일은 대체되고 내 일은 남을 것이라는 편향을 막기 위해 상하가 함께 검증하는 상호 책임의 고리가 필요합니다.'
+        ]
+      },
+      {
+        heading: '연구가 입증한 과업 분해와 검증의 조건',
+        paragraphs: [
+          '엘룬두 등(2024)은 LLM 영향이 직무 전체가 아니라 과업 단위로 집중됨을 보였고, 달 등(2024)은 법률 환각 검증으로 고위험 영역의 인간 검수 필요성을 입증했습니다. 브린욜프슨과 리, 레이먼드(2025)의 현장 연구도 AI 생산성 효과가 숙련자 데이터 축적과 공유 구조에 따라 크게 갈림을 확인했습니다.'
+        ]
+      },
+      {
+        heading: '가장 느린 두 가지를 먼저 여는 랩리워크의 설계',
+        paragraphs: [
+          '랩리워크는 사내 데이터 중앙화와 DOMAIN 6단계 기반 과업 4분류를 결합해 절감된 공수가 핵심 업무 재배치로 이어지는 AI 직무재설계 로드맵을 설계합니다.'
+        ]
+      },
+      {
+        heading: '자주 묻는 질문',
+        paragraphs: [
+          '모든 고객 접점에 품질 낮은 AI를 쓰라는 뜻이 아니라 감당 가능한 내부 초안과 1차 분류에서 비용을 아껴 핵심 서비스 품질에 재투자하는 배치가 핵심입니다. 직원이 과업을 숨기지 않도록 아낀 시간을 옮길 가치 있는 역할부터 먼저 약속해야 합니다.'
+        ]
+      }
+    ],
+    takeaways: [
+      '자연어 인터페이스 시대의 AI 전략은 품질 극대화만이 아니라 오류 비용을 따져 비용과 시간 격차를 키우는 과업 배치입니다.',
+      '명시적 데이터 유무와 오류 비용을 기준으로 4분면 과업을 나누고, 상호 책임의 고리로 직무 편향을 걷어 내야 합니다.',
+      '사내 데이터 중앙화와 DOMAIN 기반 업무 재설계처럼 시간 걸리는 구조 작업부터 지금 시작해야 지속적인 수익이 남습니다.'
+    ],
+    citations: [
+      { text: 'Eloundou, T., Manning, S., Mishkin, P., & Rock, D. (2024). GPTs are GPTs: Labor market impact potential of LLMs. Science.', url: 'https://doi.org/10.1126/science.adj0998' },
+      { text: 'Dahl, M., Magesh, V., Süzgün, M., & Ho, D. E. (2024). Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models. The Journal of Legal Analysis.', url: 'https://doi.org/10.1093/jla/laae003' },
+      { text: 'Brynjolfsson, E., Li, D., & Raymond, L. (2025). Generative AI at Work. The Quarterly Journal of Economics.', url: 'https://doi.org/10.1093/qje/qjae044' }
+    ]
+  },
+  {
     path: '/blog/breaking-false-alignment-true-agreement-ai-culture',
     title: '회의실에서는 모두 고개를 끄덕였는데 AI 전환이 멈추는 이유: 거짓 합의를 깨는 생산적 토론 설계',
     description: '2026 동아비즈니스포럼 줄리아 다 BCG 파트너 강연과 심리적 안전감 연구를 바탕으로, 임원진의 거짓 합의를 넘어 임원과 현장 간 변화 거리를 좁히는 AI 조직문화 5단계 합의 설계를 정리합니다.',
