@@ -16,6 +16,65 @@ const site = {
 
 const posts = [
   {
+    path: '/blog/ai-hrd-beyond-answer-giving-ai-tutor-design',
+    title: '교육 만족도는 높은데 왜 실력은 안 늘까: 답을 주는 AI를 넘어 사고력을 키우는 AI HRD 설계',
+    description: '2026 AX in Action 포럼 강양석 대표 발표와 교육심리 실증 연구를 바탕으로, 정답 대행이 만드는 학습 착각을 넘어 문답과 논증 중심의 사고력을 기르는 AI HRD 설계 원칙을 정리합니다.',
+    category: 'AI HRD',
+    datePublished: '2026-12-18',
+    dateModified: '2026-12-18',
+    author: '김기현',
+    keywords: ['AI HRD', 'AI 튜터', '메타인지', '기업교육', 'DOMAIN 6단계'],
+    sections: [
+      {
+        heading: 'AI HRD란 무엇인가',
+        paragraphs: [
+          '생성형 AI가 즉각 매끈한 답을 대신 써 주면서 구성원은 많이 배웠다고 느끼지만 정작 스스로 판단하는 기초 근력은 약해지는 역설이 커집니다. 직무 교육과 평가의 만족도 설문을 넘어 학습자가 숨은 전제를 짚고 논리를 증명하게 만드는 교육 체계 전환이 필요합니다.',
+          'AI HRD란 단순히 사내에 프롬프트 작성법이나 툴 사용법을 전파하는 교육이 아니라, 구성원이 인공지능을 사고의 대리인이 아닌 질문 파트너로 삼아 문제 정의와 비판적 검증 역량을 기르도록 학습과 평가 체계를 다시 짜는 인재 개발 접근을 말합니다.'
+        ]
+      },
+      {
+        heading: '잘 배웠다는 느낌과 실제 실력이 반대로 움직이는 장면',
+        paragraphs: [
+          '2026년 12월 2일 AX in Action 포럼에서 강양석 딥스킬 대표는 브레인 롯과 하버드 물리학 능동 학습 실험을 통해 편안한 강의 만족도와 실제 시험 성적이 반대로 움직이는 현상을 짚었습니다. 직접 답을 주는 AI를 열어 주면 교육 만족도는 높지만 회의에서 자기 논리를 설명하는 역량은 오히려 떨어집니다.'
+        ]
+      },
+      {
+        heading: '답을 가리는 튜터와 논증 구조로 바꾼 실증 사례들',
+        paragraphs: [
+          '범용 LLM은 긴 대화에서 앞선 오해를 붙들고 학습자 비위를 맞추는 아첨 한계가 있습니다. 반면 UNSW 경영전략 수업의 개념 그래프 대화 평가, 한국연구재단 경진대회 예선, DBR AI 논술대회 본선처럼 답 대신 숨은 전제를 묻는 문답 구조가 실제 사고력을 드러냈습니다.'
+        ]
+      },
+      {
+        heading: '정답 대행의 위험과 튜터링 효과를 입증한 연구',
+        paragraphs: [
+          '바스타니 등(2025)의 고교생 약 1,000명 무작위 통제 실험은 정답을 주는 LLM 집단이 연습 점수는 올랐지만 도구가 없는 본시험에서 17% 하락했음을 보였고, 판 등(2024)은 메타인지적 게으름을 확인했습니다. 쿨릭과 플레처(2016)의 메타분석은 단계적 질문과 피드백을 주는 지능형 튜터링이 학습 성과를 높임을 입증했습니다.'
+        ]
+      },
+      {
+        heading: '만족도 설문을 넘어 실력을 남기는 랩리워크의 교육 설계',
+        paragraphs: [
+          '랩리워크는 DOMAIN Discover와 Objectify 단계를 교육에 결합해 실무자가 자기 팀 안건을 AI 반론 앞에서 한 장의 논증 문서로 방어하고 숨은 전제와 오류를 직접 찾아내도록 설계합니다.'
+        ]
+      },
+      {
+        heading: '자주 묻는 질문',
+        paragraphs: [
+          '문답식 능동 학습은 낯선 이론 시험 대신 다음 주 보고할 실제 팀 안건을 소재로 삼아야 거부감이 줄어듭니다. 효과 지표 역시 만족도 점수가 아니라 AI 환각·전제 오류 필터링 비율과 리뷰 과정의 논리 설명 변화로 측정해야 합니다.'
+        ]
+      }
+    ],
+    takeaways: [
+      '정답을 바로 주는 AI는 배웠다는 느낌과 연습 점수를 높이지만 도구가 사라지면 실제 실력을 떨어뜨립니다.',
+      '교육 만족도 설문 대신 학습자가 숨은 전제를 짚고 논거를 방어하는 능동적 문답 설계가 AI HRD의 핵심입니다.',
+      '사내 실무 안건과 DOMAIN 논증 구조를 결합해 AI 환각을 가려내는 질문 근육을 키워야 성과가 남습니다.'
+    ],
+    citations: [
+      { text: 'Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., & Mariman, R. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. Proceedings of the National Academy of Sciences.', url: 'https://doi.org/10.1073/pnas.2422633122' },
+      { text: 'Fan, Y., Tang, L., Le, H., Shen, K., Tan, S., Zhao, Y., Shen, Y., Li, X., & Gašević, D. (2024). Beware of metacognitive laziness: Effects of generative artificial intelligence on learning motivation, processes, and performance. British Journal of Educational Technology.', url: 'https://doi.org/10.1111/bjet.13544' },
+      { text: 'Kulik, J. A., & Fletcher, J. D. (2016). Effectiveness of Intelligent Tutoring Systems: A Meta-Analytic Review. Review of Educational Research.', url: 'https://doi.org/10.3102/0034654315581420' }
+    ]
+  },
+  {
     path: '/blog/ai-job-redesign-four-quadrant-error-cost-matrix',
     title: 'AI가 사람보다 조금 못해도 써야 하는 업무와 절대 넘기면 안 되는 업무: 오류 비용으로 짜는 AI 직무재설계',
     description: '2026 동아비즈니스포럼 앤디 우 하버드대 교수 기조강연과 실증 연구를 바탕으로, 오류 비용과 데이터 유무에 따른 4분면 과업 배치 및 AI 직무재설계 기준을 정리합니다.',
