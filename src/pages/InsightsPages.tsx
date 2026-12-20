@@ -107,7 +107,8 @@ function getRecommendedProgramForBlog(slug: string) {
     slug === 'organizational-culture-change-covid-genai' ||
     slug === 'ai-leadership-employee-trust-work-change' ||
     slug === 'why-smart-organizations-resist-ai-four-frictions' ||
-    slug === 'breaking-false-alignment-true-agreement-ai-culture'
+    slug === 'breaking-false-alignment-true-agreement-ai-culture' ||
+    slug === 'conflict-intelligent-leadership-cloud-problems-ax'
   ) {
     return CORE_PROGRAMS.find(p => p.slug === 'ax-leadership') || CORE_PROGRAMS[3];
   }

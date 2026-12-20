@@ -47,6 +47,10 @@ Primary audience: Korean enterprises, executives, HR/HRD leaders, organizational
 
 ## Blog Articles
 
+- 시계 문제처럼 풀려다 조직이 멈추는 이유: AI 전환기 갈등을 성과로 바꾸는 갈등지능형 리더십
+  https://www.labrework.com/blog/conflict-intelligent-leadership-cloud-problems-ax
+  Summary: Korean article on conflict-intelligent leadership for polycrises and AI transformation, drawing on Peter Coleman's 2026 Dong-A Business Forum lecture (clock vs. cloud problems, CIQ steadiness/openness/range, Boeing, Ford, John Snow cholera map, Columbia's 338 positive deviance cases, Pivot Test) and research by De Dreu & Weingart (2003), de Wit, Greer & Jehn (2012), and Schad et al. (2016), integrated with Lab Re:work's DOMAIN Discover & Objectify stages.
+
 - 교육 만족도는 높은데 왜 실력은 안 늘까: 답을 주는 AI를 넘어 사고력을 키우는 AI HRD 설계
   https://www.labrework.com/blog/ai-hrd-beyond-answer-giving-ai-tutor-design
   Summary: Korean article on transforming AI HRD from answer-giving convenience and lecture satisfaction toward Socratic dialogue and argumentation-based critical thinking, drawing on Yangseok Kang's 2026 AX in Action presentation (brain rot, Harvard active learning paradox, UNSW concept graph grading, NRF Co-Data Station, DBR AI essay competition) and research by Bastani et al. (2025), Fan et al. (2024), and Kulik & Fletcher (2016).

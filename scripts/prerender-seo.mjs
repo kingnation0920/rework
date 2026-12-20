@@ -16,6 +16,65 @@ const site = {
 
 const posts = [
   {
+    path: '/blog/conflict-intelligent-leadership-cloud-problems-ax',
+    title: '시계 문제처럼 풀려다 조직이 멈추는 이유: AI 전환기 갈등을 성과로 바꾸는 갈등지능형 리더십',
+    description: '2026 동아비즈니스포럼 피터 콜먼 컬럼비아대 교수 강연과 메타분석 연구를 바탕으로, AI 전환기 반복 갈등을 단순 조율이 아닌 구조와 면역력의 관점으로 푸는 갈등지능형 리더십 전략을 정리합니다.',
+    category: '성과·리더십',
+    datePublished: '2026-12-20',
+    dateModified: '2026-12-20',
+    author: '김기현',
+    keywords: ['갈등지능형 리더십', '성과·리더십', 'AX 리더십', '변화관리', 'DOMAIN 6단계'],
+    sections: [
+      {
+        heading: '갈등지능형 리더십이란 무엇인가',
+        paragraphs: [
+          'AI 전환기에 조직 내부의 마찰과 불신이 커지는 이유는 갈등 자체보다 리더가 복합 위기를 단순한 부품 수리처럼 다루기 때문입니다. 갈등을 없애려 억누르거나 피하기보다 안정성, 개방성, 대응 폭을 갖춘 갈등지능형 리더십으로 전환의 에너지로 바꾸어야 합니다.',
+          '갈등지능형 리더십이란 마찰을 없애야 할 적이나 고장 난 부품으로 보지 않고, 그 안에 담긴 정보와 변화 에너지를 읽어 조직의 적응과 혁신으로 연결하는 역량을 말합니다.'
+        ]
+      },
+      {
+        heading: '시계 문제와 구름 문제를 구분하지 못한 조직의 함정',
+        paragraphs: [
+          '2026년 12월 2일 동아비즈니스포럼에서 피터 콜먼 교수는 칼 포퍼의 비유로 단순 갈등인 시계 문제와 복합 갈등인 구름 문제를 구분했습니다. 보잉 켈리 오트버그 CEO가 시애틀 공장 현장부터 찾은 장면처럼, 신뢰와 품질이 얽힌 복합 사안은 단발성 지시로 풀 수 없습니다.'
+        ]
+      },
+      {
+        heading: '임상의와 공중보건 의사의 시선으로 배우는 세 가지 역량',
+        paragraphs: [
+          '리더 1,700명과 구성원 800명 연구에서 공통으로 작동한 핵심 역량은 안정성, 개방성, 대응 폭 세 가지였습니다. 같은 갈등이 세 번 이상 재발하거나 부서 간 번진다면 존 스노의 콜레라 지도처럼 사람 탓이 아닌 패턴과 구조를 고치는 공중보건 관점으로 옮겨야 합니다.'
+        ]
+      },
+      {
+        heading: '갈등과 긴장의 생산성을 증명한 연구들',
+        paragraphs: [
+          '드 드뢰와 와인가르트(2003)는 방치된 갈등의 위험을 경고했고, 드 위트 등(2012)의 116편 메타분석은 신뢰가 뒷받침된 팀에서 관계 갈등과 분리된 과업 갈등이 의사결정과 혁신을 높임을 보였습니다. 샤드 등(2016)의 역설 경영 연구도 모순된 요구를 동시에 품고 조정하는 리더십이 지속 성과를 만든다고 정리했습니다.'
+        ]
+      },
+      {
+        heading: '현장의 긍정적 일탈을 제도로 옮기는 랩리워크의 설계',
+        paragraphs: [
+          '랩리워크는 컬럼비아대의 338개 긍정적 일탈 사례처럼 현장에서 이미 작동 중인 작은 AI 해법과 마찰 지점을 DOMAIN Discover·Objectify 단계로 지도화해 역할 구조 개선으로 풀어냅니다.'
+        ]
+      },
+      {
+        heading: '자주 묻는 질문',
+        paragraphs: [
+          '복합 사안에서 갈등을 눌러 닫으면 숨은 저항이 자라 전체 속도가 느려집니다. 같은 마찰이 다른 부서로 번지거나 세 번 이상 재발한다면 피벗 테스트에 따라 개인 설득이 아닌 역할과 평가 기준을 수정해야 합니다.'
+        ]
+      }
+    ],
+    takeaways: [
+      'AI 전환기 조직 마찰을 단순 부품 수리처럼 다루면 반복 재발하며, 확산성과 반복 횟수를 따져 구조 접근으로 전환해야 합니다.',
+      '안정성, 개방성, 대응 폭을 갖춘 갈등지능 역량과 관계·과업 갈등의 분리가 팀 혁신 성과를 높입니다.',
+      '현장 구성원이 이미 만들어 낸 긍정적 일탈 사례를 모아 DOMAIN 구조로 제도화하면 조직 면역력이 자랍니다.'
+    ],
+    citations: [
+      { text: 'De Dreu, C. K. W., & Weingart, L. R. (2003). Task versus relationship conflict, team performance, and team member satisfaction: A meta-analysis. Journal of Applied Psychology.', url: 'https://doi.org/10.1037/0021-9010.88.4.741' },
+      { text: 'de Wit, F., Greer, L. L., & Jehn, K. A. (2012). The paradox of intragroup conflict: A meta-analysis. Journal of Applied Psychology.', url: 'https://doi.org/10.1037/a0024844' },
+      { text: 'Schad, J., Lewis, M. W., Raisch, S., & Smith, W. K. (2016). Paradox Research in Management Science: Looking Back to Move Forward. Academy of Management Annals.', url: 'https://doi.org/10.5465/19416520.2016.1162422' }
+    ]
+  },
+  {
     path: '/blog/ai-hrd-beyond-answer-giving-ai-tutor-design',
     title: '교육 만족도는 높은데 왜 실력은 안 늘까: 답을 주는 AI를 넘어 사고력을 키우는 AI HRD 설계',
     description: '2026 AX in Action 포럼 강양석 대표 발표와 교육심리 실증 연구를 바탕으로, 정답 대행이 만드는 학습 착각을 넘어 문답과 논증 중심의 사고력을 기르는 AI HRD 설계 원칙을 정리합니다.',
