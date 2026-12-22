@@ -1167,7 +1167,17 @@ function injectMeta(html, route, schemaScripts, bodyHtml) {
 
 function layout(content) {
   return `<main style="font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:880px;margin:0 auto;padding:48px 20px;line-height:1.75;color:#172033">
-  <p><a href="/" style="color:#2563eb;font-weight:700">Lab Re:work</a></p>
+  <header style="margin-bottom:32px;border-bottom:1px solid #e2e8f0;padding-bottom:16px">
+    <nav aria-label="주요 메뉴" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+      <a href="/" style="color:#1d4ed8;font-weight:700">랩리워크 홈</a>
+      <a href="/services" style="color:#334155">서비스 소개</a>
+      <a href="/programs/work-redesign" style="color:#334155">AI Work Redesign</a>
+      <a href="/programs/kpi-governance" style="color:#334155">3-KPI 성과관리</a>
+      <a href="/programs/domain-agent-d3" style="color:#334155">도메인 에이전트·D3</a>
+      <a href="/programs/ax-leadership" style="color:#334155">AX 리더십</a>
+      <a href="/blog" style="color:#334155">인사이트</a>
+    </nav>
+  </header>
   ${content}
 </main>`;
 }
@@ -1347,114 +1357,670 @@ async function writeRoute(routePath, html) {
   await writeFile(filePath, html, 'utf8');
 }
 
+const heroMetrics = [
+  { value: '200+', label: '교육 · 컨설팅 프로젝트' },
+  { value: '20+', label: '협력 기업 · 공공기관' },
+  { value: '6+', label: '주요 대기업 AX 워크숍·자문' }
+];
+
+const marketShifts = [
+  {
+    number: '01',
+    eyebrow: 'PAIN POINT 01 · 도입 대비 성과 부재',
+    title: '툴은 깔았지만 ROI와 설명책임이 보이지 않는다',
+    summary: '사내에 AI 계정을 배포하고 특강을 돌려도, 실제 팀 단위 업무 시간과 인력 운영에 어떤 변화가 생겼는지 숫자로 설명할 기준이 없습니다.',
+    implication: '개인 툴 활용 → 팀 단위 업무 흐름 해체와 공수(FTE) 재설계'
+  },
+  {
+    number: '02',
+    eyebrow: 'PAIN POINT 02 · 개인과 팀 업무의 단절',
+    title: '개인 프롬프트 학습만으로는 업무 재구성이 안 된다',
+    summary: '개인이 툴 사용법을 익혀도 부서의 보고 체계와 승인·검토 흐름이 그대로면 일은 바뀌지 않습니다. 숙련자의 판단 기준을 팀 워크플로우에 녹여야 합니다.',
+    implication: '기능 습득 → 숙련자 판단 기준 객관화(Objectify) 및 과업 4분류'
+  },
+  {
+    number: '03',
+    eyebrow: 'PAIN POINT 03 · 기여 역설과 Shadow AI',
+    title: 'AI로 일을 줄이면 내 자리가 줄어드는 구조적 모순',
+    summary: '구성원이 AI로 업무 시간을 단축할수록 역할 축소나 불이익을 우려하면, 노하우와 에이전트를 숨겨 쓰고(Shadow AI) 공유를 기피하게 됩니다.',
+    implication: '단순 인원 감축 압박 → 구성원·AI·상호작용 3-KPI 분리 평가'
+  }
+];
+
+const domainSteps = [
+  { letter: 'D', name: 'Discover', title: '업무 · 문제 발견', phase: '진단', description: '팀의 실제 업무를 과업 단위로 빠짐없이 분해하고 소요 시간·빈도·병목 지점을 파악합니다.', deliverable: '팀 업무 인벤토리 · 기준 공수표' },
+  { letter: 'O', name: 'Objectify', title: '판단 기준 객관화', phase: '진단', description: '숙련자가 머릿속으로 수행하던 암묵적 판단 기준과 검증 조건을 설명 가능한 규칙으로 꺼냅니다.', deliverable: '현업 판단 기준 카드' },
+  { letter: 'M', name: 'Map', title: '데이터 · 과업 4분류 매핑', phase: '재설계', description: '필요한 데이터의 위치·보안 접근성을 점검하고 모든 과업을 4분류(없앨·맡길·도울·남길 일)로 배치합니다.', deliverable: '자료 흐름 지도 · 과업 4분류표' },
+  { letter: 'A', name: 'Accountable', title: '권한과 책임 경계 설정', phase: '재설계', description: 'AI에 위임할 범위와 인간이 최종 검토·승인해야 할 예외(Exception) 조건 및 책임자를 정의합니다.', deliverable: '검토 · 예외 책임 기준표' },
+  { letter: 'I', name: 'Integrate', title: '사람–AI 협업 통합', phase: '적용·확산', description: '사내 AI 환경과 보안 기준 안에서 자동화·에이전트 MVP를 실제 팀 워크플로우에 결합합니다.', deliverable: 'To-Be 워크플로우 · 에이전트 MVP' },
+  { letter: 'N', name: 'Navigate', title: '정착 · 성과 귀속 · 확산', phase: '적용·확산', description: '적용 전후 공수·품질 효과를 측정하고 3대 KPI와 연계해 조직 전반으로 확산 가능한 Playbook을 구축합니다.', deliverable: '효과 측정 리포트 · 확산 Playbook' }
+];
+
+const taskQuadrant = [
+  { label: '없앨 일 (Eliminate)', criterion: '결과를 소비하는 의사결정이 없거나 다른 절차에서 이미 중복 생산되는 보고·관행 업무', action: 'AI를 붙이기 전에 과감히 폐기하여 조직의 순수 여력을 먼저 확보합니다.' },
+  { label: '맡길 일 (Delegate to AI)', criterion: '입력과 출력 형식이 명확하고, 규칙을 언어로 설명할 수 있으며 결과 검증이 빠른 반복 과업', action: '사내 AI 플랫폼·자동화 스크립트·에이전트에 전담 위임합니다.' },
+  { label: '도울 일 (Co-work / Augment)', criterion: '최종 해석과 맥락 판단은 사람이 해야 하지만, AI가 탐색·비교·초안 범위를 넓혀줄 수 있는 과업', action: 'AI가 1차 분석·이상치 탐지를 수행하고 사람이 핵심 판단만 내립니다.' },
+  { label: '남길 일 (Human Core)', criterion: '조직의 맥락, 이해관계자 조율, 윤리적 책임, 고부가가치 전략 판단이 결합된 핵심 과업', action: '절감된 시간을 이 영역으로 재배치하여 팀의 실질적 성과를 높입니다.' }
+];
+
+const threeKpiRows = [
+  { name: '구성원 KPI', target: '구성원 개인·팀', purpose: '구성원이 수행하는 직무 본연의 직접 성과 측정', examples: '의사결정 품질, 이해관계자 만족도, 핵심 과제 달성률' },
+  { name: 'AI KPI', target: 'AI 에이전트 · 자동화', purpose: '도입된 AI 워크플로우가 직접 창출한 효율·품질 측정', examples: '과업 처리시간 단축률, 산출량, 오류·재작업 감소율' },
+  { name: '상호작용 KPI (DOMAIN)', target: 'AI 가치에 기여한 구성원', purpose: 'AI 설계·지식 객관화·검증·운영 유지보수에 대한 인간 기여 인정', examples: '문제 정의, 판단 기준 카드화, 사내 재사용성(Star), 성능 고도화' }
+];
+
+const expertsSummary = [
+  { name: '윤지연', title: '데이터와 사람을 잇는 HRD 전문가', summary: '교육공학 석사와 빅데이터(비즈니스인포매틱스) 박사 과정을 통해 인적자원개발(HRD)과 데이터 과학의 융합을 실현하는 전문가입니다. 정량적 데이터 분석 역량과 정성적 코칭·퍼실리테이션 역량(KPC)을 겸비하여 조직의 실질적인 변화를 지원합니다.' },
+  { name: '김기현', title: '데이터로 진단하고, AI로 설계하며, 교육으로 성과를 만듭니다.', summary: '한양대학교 MBA 석사와 비즈니스 인포메틱스(빅데이터 전공) 박사 과정을 수료하며 데이터 과학과 경영 전략의 융합을 실현하는 전문가입니다. 생성형 AI 교육, 빅데이터 분석, 창업 전략 등 기업과 스타트업의 실질적인 성과 창출을 돕는 맞춤형 교육을 제공합니다.' },
+  { name: '이창현', title: '데이터로 AI 성과와 의사결정을 설계하는 MIS 박사', summary: '한양대학교 경영학부 MIS 학·석·박사 출신 데이터·AI 전략 연구자로, Human-AI 증강과 AI 투명성·신뢰 형성 분야 SSCI Q1 저널 논문과 AI·데이터 특허를 보유하고 있습니다. 업무 진단 데이터 분석과 AI·구성원 성과관리 구조 설계, 파일럿 효과 측정을 이끕니다.' },
+  { name: '남미진', title: '개인과 조직의 잠재력을 ON하는 코칭전문가', summary: '비즈니스 코칭 분야에서 15년간 100개 이상의 기업 프로젝트를 수행하며 현장 중심의 데이터와 노하우를 축적해 온 코칭 전문가입니다. 심리학 기반의 깊이 있는 통찰을 통해 지속가능한 행동 변화와 전략적 HRD 솔루션을 제공합니다.' },
+  { name: '정상은', title: '개인과 조직의 성장을 돕는 HRD전문가', summary: '조직개발과 리더십 코칭을 기반으로 개인·임원·팀·조직 단위의 변화를 설계해 온 코치·퍼실리테이터입니다. 버크만 진단 기반 코칭과 팀코칭을 통해 실제 현업 성과와 협업 방식을 변화시키는 데 집중합니다.' }
+];
+
+const homeFaqs = [
+  {
+    question: '기존 생성형 AI 툴 교육과 랩리워크의 AI Work Redesign은 무엇이 다른가요?',
+    answer: '개인 단위의 프롬프트나 툴 기능 학습만으로는 팀의 보고 체계와 일의 흐름이 바뀌지 않습니다. 랩리워크는 DOMAIN 6단계 방법론으로 팀 업무를 과업 단위로 분해하고, 없앨 일·맡길 일·도울 일·남길 일의 과업 4분류를 통해 절감 공수와 핵심 업무 재배치 기준을 함께 설계합니다.'
+  },
+  {
+    question: '구성원–AI 통합 성과관리(3대 KPI)는 왜 필요한가요?',
+    answer: '구성원이 AI로 업무 시간을 줄일수록 본인의 역할이나 평가 입지가 줄어드는 ‘기여로 인한 자기 대체’ 역설이 발생하면 AI를 숨겨 쓰거나(Shadow AI) 지식 공유를 기피하게 됩니다. 구성원 KPI, AI KPI, 상호작용(DOMAIN) KPI를 분리 측정하면 AI 기여 가치를 정당하게 인정하면서 합리적인 인력 운영이 가능합니다.'
+  },
+  {
+    question: 'DOMAIN 6단계 방법론은 어떤 순서로 진행되나요?',
+    answer: 'Discover(업무·문제 발견), Objectify(숙련자 판단 기준 객관화), Map(데이터·과업 4분류 매핑), Accountable(AI 권한과 인간 검토·예외 책임 경계 설정), Integrate(사람–AI 협업 워크플로우 통합), Navigate(효과 측정과 전사 확산 Playbook 구축)의 6단계로 진행됩니다.'
+  },
+  {
+    question: '사내 보안 환경이나 비개발 직군에서도 도입할 수 있나요?',
+    answer: '가능합니다. 랩리워크는 특정 외부 툴에 종속되지 않고 고객사가 보유한 사내 AI 플랫폼과 보안 기준 안에서 설계합니다. 비전공 실무자도 숙련자의 판단 기준을 구조화해 D3 의사결정 및 AI 에이전트 워크플로우를 현업에 적용할 수 있도록 지원합니다.'
+  }
+];
+
+const serviceCards = [
+  {
+    title: 'AI Work Redesign · 에이전트 교육',
+    domainSubModule: 'DOMAIN 하위 체계 01 · AX 역량·업무 재설계',
+    href: '/service/org-training',
+    description: '단순 툴 사용법을 넘어 DOMAIN 6단계와 D3 방법론을 기반으로 도메인 AI 에이전트 워크플로우와 데이터 의사결정 역량을 구축합니다.'
+  },
+  {
+    title: '직무 재설계 · 잡 크래프팅 워크숍',
+    domainSubModule: 'DOMAIN 하위 체계 02 · 과업 4분류',
+    href: '/service/job-crafting',
+    description: '팀 업무를 과업 4분류(없앨·맡길·도울·남길 일)로 해체하고, 구성원이 고부가가치 핵심 업무와 일의 의미를 재정의하도록 설계합니다.'
+  },
+  {
+    title: 'AX 성과관리 · 조직문화 변화관리',
+    domainSubModule: 'DOMAIN 하위 체계 03 · 3-KPI 통합 성과관리',
+    href: '/service/ax-transformation',
+    description: '구성원–AI 통합 3-KPI와 예외 책임 경계를 설계하여 ‘기여로 인한 자기 대체’ 역설과 Shadow AI 리스크를 해결합니다.'
+  }
+];
+
+const programLinks = [
+  { path: '/programs/work-redesign', label: '01. AI Work Redesign 파일럿 & 워크숍 (DOMAIN 6단계)' },
+  { path: '/programs/kpi-governance', label: '02. 구성원–AI 통합 성과관리 & 인력 운영 자문 (3대 KPI)' },
+  { path: '/programs/domain-agent-d3', label: '03. 도메인 AI 에이전트 워크플로우 & D3 실전 과정' },
+  { path: '/programs/ax-leadership', label: '04. AX 리더십 · 조직문화 변화관리 & 직무재설계' }
+];
+
+const serviceLinks = [
+  { path: '/service/org-training', label: 'AI Work Redesign · 도메인 에이전트 교육' },
+  { path: '/service/job-crafting', label: '직무 재설계 · 잡 크래프팅 워크숍' },
+  { path: '/service/ax-transformation', label: 'AX 성과관리 · 조직문화 변화관리 자문' }
+];
+
 const serviceRoutes = [
   {
     path: '/services',
+    eyebrow: 'Lab Re:work · DOMAIN Solution',
     title: '서비스 소개 | DOMAIN 기반 업무 재설계 · 과업 4분류 · 3-KPI - 랩리워크',
     description: '랩리워크의 자체 방법론 DOMAIN과 3대 하위 체계(AX 역량·업무 재설계, 과업 4분류, 3-KPI 통합 성과관리) 기반 자문·교육 서비스를 소개합니다.',
     keywords: ['DOMAIN 방법론', 'AX 역량·업무 재설계', '과업 4분류', '3-KPI', '랩리워크'],
     heading: 'AI로 달라진 업무 환경, DOMAIN 솔루션으로 해결합니다',
-    bullets: [
-      '01. AX 역량·업무 재설계 (DOMAIN 6단계 프로세스 & D3 의사결정)',
-      '02. 과업 4분류 (없앨 일 · 맡길 일 · 도울 일 · 남길 일 재배치 기준)',
-      '03. 3-KPI 통합 성과관리 (구성원 KPI · AI KPI · 상호작용 KPI)'
+    summary: '랩리워크는 특정 툴 기능 교육이 아니라 고객사의 실제 업무와 판단 기준에서 출발하는 Domain First, AI Inside 원칙 아래 DOMAIN 6단계 방법론과 3대 하위 체계를 결합해 팀 단위의 업무 재구성, 과업 4분류 재배치, 구성원–AI 통합 성과관리를 설계합니다.',
+    sections: [
+      {
+        heading: 'DOMAIN 3대 하위 체계 및 서비스 영역',
+        items: serviceCards.map(s => ({ title: s.title, href: s.href, text: `${s.domainSubModule} — ${s.description}` }))
+      },
+      {
+        heading: 'DOMAIN 6단계 실행 프로세스',
+        list: domainSteps.map(s => `${s.letter}. ${s.name} (${s.title} · ${s.phase}): ${s.description} [산출물: ${s.deliverable}]`)
+      },
+      {
+        heading: '과업 4분류 매트릭스',
+        list: taskQuadrant.map(q => `${q.label}: ${q.criterion} → ${q.action}`)
+      },
+      {
+        heading: '구성원–AI 3대 KPI 통합 성과관리',
+        list: threeKpiRows.map(k => `${k.name} (대상: ${k.target}): ${k.purpose} — 예시: ${k.examples}`)
+      },
+      {
+        heading: '핵심 프로그램 4종 상세 보기',
+        items: programLinks.map(p => ({ title: p.label, href: p.path, text: '세부 커리큘럼, 대상, 기간 및 핵심 산출물 보기' }))
+      }
+    ],
+    relatedLinks: [
+      { href: '/blog', label: 'AX 연구 · 현장 인사이트 전체 보기' }
     ]
   },
   {
     path: '/service/org-training',
+    eyebrow: 'AI WORK REDESIGN & DOMAIN AGENT',
+    domainSubModule: 'DOMAIN 하위 체계 01 · AX 역량·업무 재설계',
     title: 'AI Work Redesign · 도메인 에이전트 교육 | AX 역량·업무 재설계 & D3 - 랩리워크',
     description: 'DOMAIN 6단계와 D3 데이터 의사결정 프레임을 결합해 현업에서 바로 작동하는 도메인 AI 에이전트 워크플로우를 구축합니다.',
     keywords: ['AX 역량·업무 재설계', '도메인 AI 에이전트', 'D3 의사결정', '랩리워크'],
     heading: 'AI Work Redesign · 도메인 에이전트 교육',
-    bullets: [
-      'DOMAIN 하위 체계 01 · AX 역량·업무 재설계',
-      '현업 숙련자의 판단 기준(Objectify)을 반영한 도메인 에이전트 MVP 구축',
-      'D3(Data-Driven Decision Design) 기반 1-Page 의사결정 리포트 완성'
+    summary: '개인의 프롬프트 실습에서 끝나는 교육을 넘어, 팀의 업무 맥락과 숙련자 판단 기준을 AI 에이전트 및 D3 데이터 의사결정 워크플로우로 통합합니다.',
+    meta: [
+      { label: '권장 대상', value: '현업 실무진, 사업·서비스 기획자, 데이터 기반 의사결정 담당자' },
+      { label: '권장 기간', value: '2일 집중 과정(14~16H) 또는 팀 맞춤형 PBL 워크숍' }
+    ],
+    sections: [
+      {
+        heading: '이런 조직에 필요합니다',
+        list: [
+          '전사에 유료 AI 계정을 배포했으나 메일 초안 외에 핵심 업무 활용률이 정체되어 있는 경우',
+          '현업 비개발 직군이 데이터 분석과 AI 에이전트 제작에 심리적·기술적 장벽을 느끼는 경우',
+          '교육 수료 후 실제 팀 업무에 적용되는 산출물이나 ROI가 남지 않는 경우'
+        ]
+      },
+      {
+        heading: '랩리워크 접근 방식',
+        list: [
+          '1. 업무 맥락 및 판단 기준 발굴: 일반 사례가 아닌 고객사 직무의 실제 과업과 숙련자 판단 기준(Objectify)에서 출발합니다.',
+          '2. 사내 환경 맞춤형 에이전트 & D3 실습: 사내 LLM·코파일럿·파이썬 환경 안에서 바로 실행 가능한 에이전트 MVP와 1-Page 리포트를 만듭니다.',
+          '3. 검증 및 현업 정착 멘토링: AI 환각 검증 기준과 인간 검토 예외 조건을 수립하고 2~4주 후속 적용을 점검합니다.'
+        ]
+      },
+      {
+        heading: '핵심 산출물',
+        list: [
+          '과업 4분류 기반 To-Be 워크플로우',
+          '현업 적용 AI 에이전트 MVP',
+          'D3 1-Page 의사결정 리포트'
+        ]
+      }
+    ],
+    relatedLinks: [
+      { href: '/programs/domain-agent-d3', label: '연계 프로그램: 03. 도메인 AI 에이전트 워크플로우 & D3 실전 과정' },
+      ...serviceLinks.filter(s => s.path !== '/service/org-training').map(s => ({ href: s.path, label: `다른 서비스: ${s.label}` })),
+      { href: '/blog', label: 'AX 연구 · 현장 인사이트 보기' }
     ]
   },
   {
     path: '/service/job-crafting',
+    eyebrow: 'JOB CRAFTING & WORK DECOMPOSITION',
+    domainSubModule: 'DOMAIN 하위 체계 02 · 과업 4분류',
     title: '직무 재설계 · 잡 크래프팅 워크숍 | 과업 4분류 기반 업무 재편 - 랩리워크',
     description: '팀의 업무를 과업 4분류(없앨·맡길·도울·남길 일)로 분해하고 Desire 프리즘 진단을 결합해 고부가가치 핵심 업무로 재배치하는 워크숍입니다.',
     keywords: ['과업 4분류', '잡 크래프팅', '직무 재설계', 'Desire 프리즘', '랩리워크'],
     heading: '직무 재설계 · 잡 크래프팅 워크숍',
-    bullets: [
-      'DOMAIN 하위 체계 02 · 과업 4분류 매트릭스',
-      '없앨 일 · 맡길 일 · 도울 일 · 남길 일 기준의 현업 주도 업무 분해',
-      'Desire 프리즘 동기 진단을 연계한 고부가가치 핵심 업무 재배치'
+    summary: '팀의 업무를 과업 4분류(없앨 일 · 맡길 일 · 도울 일 · 남길 일)로 정밀하게 분해하고, 구성원이 주도적으로 고부가가치 역할을 설계하도록 돕습니다.',
+    meta: [
+      { label: '권장 대상', value: 'AX 추진 조직, 현업 팀장·실무진, HRD·조직문화 담당자' },
+      { label: '권장 기간', value: '1일 워크숍(6~8H) 또는 8~10주 파일럿 병행' }
+    ],
+    sections: [
+      {
+        heading: '이런 조직에 필요합니다',
+        list: [
+          '관행적 중복 보고와 단순 취합 업무 때문에 핵심 전략 업무에 쓸 시간이 부족한 조직',
+          'AI 도입으로 내 직무 가치가 줄어들지 않을까 구성원의 불안과 소극적 태도가 커지는 경우',
+          '부서별 특성이 달라 전사 공통의 업무 재설계 표준 프레임을 잡기 어려운 경우'
+        ]
+      },
+      {
+        heading: '랩리워크 접근 방식',
+        list: [
+          '1. 과업 인벤토리 및 시간 기준값 정리: 팀 단위로 반복·정형, 분석·보고, 전문·기술 과업을 쪼개 실제 공수를 시각화합니다.',
+          '2. 현업 주도 과업 4분류 판정: 기계적 직무 분류가 아니라 현업이 직접 없앨 일과 AI 위임, 인간 핵심 과업을 구분합니다.',
+          '3. Desire 프리즘 연계 역할 재정의: 구성원의 핵심 직무 욕구(6대 Desire)와 연결해 절감된 시간을 의미 있는 핵심 업무로 재배치합니다.'
+        ]
+      },
+      {
+        heading: '핵심 산출물',
+        list: [
+          '팀 업무 인벤토리 · 시간 기준표',
+          '과업 4분류 판정 시트',
+          'Desire 프리즘 기반 직무 재설계 계획'
+        ]
+      }
+    ],
+    relatedLinks: [
+      { href: '/programs/work-redesign', label: '연계 프로그램: 01. AI Work Redesign 파일럿 & 워크숍 (DOMAIN 6단계)' },
+      ...serviceLinks.filter(s => s.path !== '/service/job-crafting').map(s => ({ href: s.path, label: `다른 서비스: ${s.label}` })),
+      { href: '/blog', label: 'AX 연구 · 현장 인사이트 보기' }
     ]
   },
   {
     path: '/service/ax-transformation',
+    eyebrow: 'AX PERFORMANCE & GOVERNANCE',
+    domainSubModule: 'DOMAIN 하위 체계 03 · 3-KPI 통합 성과관리',
     title: 'AX 성과관리 · 조직문화 변화관리 | 구성원-AI 3-KPI - 랩리워크',
     description: '구성원 KPI, AI KPI, 상호작용(DOMAIN) KPI 분리 설계를 통해 기여로 인한 자기 대체 역설과 Shadow AI 리스크를 해소하는 AX 자문입니다.',
     keywords: ['3-KPI', '구성원-AI 성과관리', 'Shadow AI 해소', 'AX 변화관리', '랩리워크'],
     heading: 'AX 성과관리 · 조직문화 변화관리 자문',
-    bullets: [
-      'DOMAIN 하위 체계 03 · 3-KPI 통합 성과관리',
-      '구성원 KPI · AI KPI · 상호작용(DOMAIN) KPI 분리 측정 체계 설계',
-      '기여로 인한 자기 대체 역설 해소 및 Shadow AI 양지화 거버넌스'
+    summary: '구성원 KPI · AI KPI · 상호작용(DOMAIN) KPI를 분리 설계하여 AI 활용의 정당한 기여 인정을 보장하고, 합리적 인력 운영과 조직 신뢰를 함께 확보합니다.',
+    meta: [
+      { label: '권장 대상', value: '경영진, 인사기획·평가보상·HRD·조직개발 리더' },
+      { label: '권장 기간', value: '4~12주 자문 및 단일 부서 시범 시연(Mini PoC)' }
+    ],
+    sections: [
+      {
+        heading: '이런 조직에 필요합니다',
+        list: [
+          'AI를 도입했는데 실제로 얼마나 생산성이 높아졌고 어떤 인력 재배치가 필요한지 객관적 기준이 없는 경우',
+          'AI로 업무를 줄인 직원이 오히려 불이익을 받을까 봐 노하우와 에이전트를 숨겨 쓰는(Shadow AI) 경우',
+          '단기 효율화 압박 속에서 리더와 구성원 간 심리적 안전감과 협업 신뢰가 흔들리는 조직'
+        ]
+      },
+      {
+        heading: '랩리워크 접근 방식',
+        list: [
+          '1. 3-KPI 통합 성과관리 구조 설계: 기존 ERP·HRM 논리를 존중하면서 구성원·AI 직접 성과와 인간의 AI 기여(DOMAIN)를 분리 평가합니다.',
+          '2. 단일 부서 시범 시연(Mini PoC): 전사 시스템 개조 전 대표 부서 1곳의 실제 업무로 판단 기준과 역할 보완성 시나리오를 시연·검증합니다.',
+          '3. 리더십 · 1on1 변화관리 병행: 성과 귀속 쟁점 관리와 함께 리더의 학습 지향 행동·1on1 코칭 가이드를 조직에 정착시킵니다.'
+        ]
+      },
+      {
+        heading: '핵심 산출물',
+        list: [
+          '구성원–AI 통합 성과관리 개념 구조도',
+          '3-KPI · DOMAIN 평가 기준표',
+          '인력 운영 의사결정 가이드 및 쟁점 보고서'
+        ]
+      }
+    ],
+    relatedLinks: [
+      { href: '/programs/kpi-governance', label: '연계 프로그램: 02. 구성원–AI 통합 성과관리 & 인력 운영 자문 (3대 KPI)' },
+      ...serviceLinks.filter(s => s.path !== '/service/ax-transformation').map(s => ({ href: s.path, label: `다른 서비스: ${s.label}` })),
+      { href: '/blog', label: 'AX 연구 · 현장 인사이트 보기' }
     ]
   },
   {
     path: '/programs/work-redesign',
+    eyebrow: 'FLAGSHIP · WORK REDESIGN',
+    domainSubModule: 'DOMAIN · AX 역량·업무 재설계 + 과업 4분류',
     title: '01. AI Work Redesign 파일럿 & 워크숍 (DOMAIN 6단계) | 랩리워크',
     description: '팀 단위 업무 해체, 과업 4분류, To-Be 워크플로우, 절감 공수 산정과 확산 Playbook까지 완성하는 플래그십 프로그램입니다.',
     keywords: ['AI Work Redesign', 'DOMAIN 6단계', '과업 4분류', '업무 재설계', '랩리워크'],
     heading: 'AI Work Redesign 파일럿 & 워크숍 (DOMAIN 6단계)',
-    bullets: [
-      '대상: AX 추진 조직, 현업 팀장 및 실무진, HRD · 변화관리 담당자',
-      '기간: 2일 집중 워크숍 (14H) 또는 8~10주 파일럿',
-      '산출물: 업무 인벤토리, 과업 4분류표, To-Be 워크플로우, 전사 확산 Playbook'
+    tagline: '개인의 툴 사용을 넘어 팀의 업무 흐름을 분해하고, 절감 공수와 핵심 업무 재배치 근거를 설계합니다.',
+    summary: '개인에게 생성형 AI 계정을 배포해도 팀의 보고 체계와 검토 흐름이 그대로면 성과는 나오지 않습니다. DOMAIN 6단계 방법론으로 팀의 실제 업무를 과업 단위로 분해하고, 과업 4분류와 예외 책임 경계를 설정해 사내 환경에서 바로 작동하는 To-Be 워크플로우와 확산 Playbook을 완성합니다.',
+    meta: [
+      { label: '분류', value: '팀 단위 업무 재설계 컨설팅 · 워크숍' },
+      { label: '대상', value: 'AX 추진 조직, 현업 팀장 및 실무진, HRD · 변화관리 담당자' },
+      { label: '기간', value: '2일 집중 워크숍 (14H) 또는 8~10주 파일럿' }
+    ],
+    sections: [
+      {
+        heading: '커리큘럼 · 진행 단계',
+        list: [
+          'PHASE 01 · D·O (진단) — 업무 해체 및 숙련자 판단 기준 객관화: 팀 업무를 과업 단위로 분해하여 시간·빈도를 기록하고, 숙련자의 암묵적 판단 규칙을 카드 형태로 구조화합니다.',
+          'PHASE 02 · M·A (재설계) — 과업 4분류 및 인간–AI 책임 경계 설정: 없앨 일·맡길 일·도울 일·남길 일을 구분하고, AI 결과를 반드시 인간이 재검토해야 하는 예외 조건을 정의합니다.',
+          'PHASE 03 · I·N (적용·확산) — 현업 워크플로우 통합 및 효과 측정: 사내 AI 플랫폼 기반 프로토타입을 현업에 2~4주 시범 적용하고, 절감 시간과 핵심업무 전환율을 검증합니다.'
+        ]
+      },
+      {
+        heading: '기대 효과 · 달성 목표',
+        list: [
+          '개인 단위의 파편화된 AI 활용을 팀 단위 워크플로우 재설계로 전환한다.',
+          '기계적 직무 분류가 아닌 현업 숙련자의 판단 기준을 토대로 과업 4분류를 직접 수행한다.',
+          '단순 시간 절감에 그치지 않고 확보된 여력을 어떤 고부가가치 핵심 업무로 옮길지 실행 계획을 도출한다.'
+        ]
+      },
+      {
+        heading: '랩리워크 차별화 포인트',
+        list: [
+          'Domain First, AI Inside: 특정 툴 기능 설명이 아니라 고객사의 실제 업무와 판단 기준에서 출발합니다.',
+          '현업 주도 4분류 설계: 같은 수치 확인 업무도 합계 검증(맡길 일)과 기준 선택(남길 일)을 현업이 직접 구분합니다.',
+          '사내 복제 가능한 Playbook: 파일럿 종료 후 사내 퍼실리테이터가 타 부서로 확산할 수 있는 운영 가이드를 함께 남깁니다.'
+        ]
+      },
+      {
+        heading: '핵심 산출물',
+        list: [
+          '팀 업무 인벤토리 및 기준 공수(As-Is)',
+          '과업 4분류표 (없앨·맡길·도울·남길 일)',
+          'To-Be 워크플로우 및 예외 검토 기준',
+          '절감 공수(FTE) 산정 및 전사 확산 Playbook'
+        ]
+      }
+    ],
+    relatedLinks: [
+      ...programLinks.filter(p => p.path !== '/programs/work-redesign').map(p => ({ href: p.path, label: `다른 프로그램: ${p.label}` })),
+      { href: '/services', label: '전체 서비스 소개 보기' },
+      { href: '/blog', label: 'AX 연구 · 현장 인사이트 보기' }
     ]
   },
   {
     path: '/programs/kpi-governance',
+    eyebrow: 'FLAGSHIP · GOVERNANCE & KPI',
+    domainSubModule: 'DOMAIN · 3-KPI 통합 성과관리',
     title: '02. 구성원–AI 통합 성과관리 & 인력 운영 자문 (3-KPI) | 랩리워크',
     description: '구성원 KPI·AI KPI·상호작용 KPI 분리 설계와 단일 부서 시범 시연을 통해 합리적 인력 운영 기준을 수립하는 자문 프로그램입니다.',
     keywords: ['3-KPI', '통합 성과관리', '인력 운영 자문', 'DOMAIN', '랩리워크'],
     heading: '구성원–AI 통합 성과관리 & 인력 운영 자문 (3대 KPI)',
-    bullets: [
-      '대상: 경영진(CEO·CHO), 인사기획 · 평가보상 · HRD · 조직개발 리더',
-      '기간: 4~12주 자문 및 단일 부서 시범 시연(PoC)',
-      '산출물: 통합 성과관리 개념 구조, 3-KPI 평가 척도, 인력 운영 의사결정 가이드'
+    tagline: 'AI가 만든 성과와 이를 가능하게 한 인간의 기여를 분리 평가해, 합리적 인력 운영과 Shadow AI 해소를 동시에 해결합니다.',
+    summary: 'AI로 업무 시간을 단축한 직원이 오히려 평가 불이익이나 역할 축소를 우려하는 ‘기여로 인한 자기 대체’ 역설을 방치하면 조직 혁신은 멈춥니다. 기존 ERP·인사평가 논리를 출발점으로 구성원 KPI, AI KPI, 상호작용(DOMAIN) KPI를 분리 설계하고 팀 내 역할 보완성을 고려한 인력 운영 기준을 수립합니다.',
+    meta: [
+      { label: '분류', value: '임원 · HR · 경영기획 자문' },
+      { label: '대상', value: '경영진(CEO·CHO), 인사기획 · 평가보상 · HRD · 조직개발 리더' },
+      { label: '기간', value: '4~12주 자문 및 단일 부서 시범 시연(PoC)' }
+    ],
+    sections: [
+      {
+        heading: '커리큘럼 · 진행 단계',
+        list: [
+          'STEP 01 · 현황 분석 — 기존 KPI · 조직 구조 · AI 활용 현황 진단: 현행 인사평가 지표와 부서별 산출물, 사내 AI 에이전트 활용·유지보수 실태를 분석합니다.',
+          'STEP 02 · 기준 설계 — 3대 KPI 분리 및 DOMAIN 기여도 척도화: 구성원·AI 직접 성과와 함께 문제 정의·기준 객관화·에이전트 개발/유지보수 기여(DOMAIN)를 평가하는 산식을 설계합니다.',
+          'STEP 03 · 시범 시연 & 가이드 — 대표 부서 시범 적용 및 인력 운영 로직 검증: 실제 부서 사례를 기반으로 통합 평가와 역할 보완성 시나리오를 시연하고, 오남용·보안 쟁점 대응안을 확정합니다.'
+        ]
+      },
+      {
+        heading: '기대 효과 · 달성 목표',
+        list: [
+          '기존 인사평가 시스템의 큰 개조 없이 AI 시대 성과관리 확장 프레임워크를 수립한다.',
+          '구성원의 AI 제작·검증·유지보수 기여를 공식 성과로 인정해 Shadow AI를 자발적으로 양지화한다.',
+          '개인 서열화가 아닌 팀 내 역할 충족도와 역량 보완성 관점의 인력 재배치 판단 근거를 확보한다.'
+        ]
+      },
+      {
+        heading: '랩리워크 차별화 포인트',
+        list: [
+          '기여로 인한 자기 대체 방지: AI 에이전트를 만들고 고도화한 구성원의 암묵지 기여를 별도 KPI로 보호합니다.',
+          '보유 ERP·HRM 존중: 무거운 신규 시스템 구축을 강요하지 않고 현행 평가 논리 위에서 확장 가능한 판단 로직을 설계합니다.',
+          '직급·경력 공정성 반영: 커리어 패스별 기준 차이와 성과 귀속·이중 집계 방지 원칙을 함께 설계합니다.'
+        ]
+      },
+      {
+        heading: '핵심 산출물',
+        list: [
+          '구성원–AI 통합 성과관리 개념 구조(EA)',
+          '3대 KPI 평가 척도 및 부서별 DOMAIN 기준표',
+          '단일 부서 시범 적용(Mini PoC) 시연 리포트',
+          '인력 운영 의사결정 가이드 및 거버넌스 쟁점 보고서'
+        ]
+      }
+    ],
+    relatedLinks: [
+      ...programLinks.filter(p => p.path !== '/programs/kpi-governance').map(p => ({ href: p.path, label: `다른 프로그램: ${p.label}` })),
+      { href: '/services', label: '전체 서비스 소개 보기' },
+      { href: '/blog', label: 'AX 연구 · 현장 인사이트 보기' }
     ]
   },
   {
     path: '/programs/domain-agent-d3',
+    eyebrow: 'FLAGSHIP · AGENT & D3',
+    domainSubModule: 'DOMAIN · AX 역량·업무 재설계 (에이전트·D3)',
     title: '03. 도메인 AI 에이전트 워크플로우 & D3 실전 과정 | 랩리워크',
     description: '숙련자 판단 기준을 반영한 업무 에이전트 구축과 D3 데이터 기반 1-Page 의사결정 리포트를 완성하는 실전 트랙입니다.',
     keywords: ['도메인 AI 에이전트', 'D3', 'Data-Driven Decision', '2줄 파이썬', '랩리워크'],
     heading: '도메인 AI 에이전트 워크플로우 & D3 실전 과정',
-    bullets: [
-      '대상: 현업 실무자, 사업·서비스 기획자, 데이터 기반 보고·의사결정 담당자',
-      '기간: 14~16시간 (2일 집중 또는 PBL 코호트)',
-      '산출물: 맞춤형 AI 에이전트 MVP, 예외 처리 체크리스트, D3 1-Page 인사이트 리포트'
+    tagline: '사내 도메인 맥락을 녹인 업무 에이전트 구축과 데이터 기반 1-Page 의사결정(D3) 역량을 한 번에 완성합니다.',
+    summary: '비개발자 실무자가 복잡한 코딩 문법 대신 숙련자의 판단 기준(Objectify)과 데이터 흐름(Map)을 구조화해 실제 업무 에이전트 MVP를 설계합니다. 함께 결합된 D3(Data-Driven Decision Design) 모듈에서는 2줄 마스터 코드와 생성형 AI 협업으로 통계·공공/사내 데이터에서 1-Page 의사결정 리포트를 완성합니다.',
+    meta: [
+      { label: '분류', value: '실무자 · 기획자 · 분석가 실전 트랙' },
+      { label: '대상', value: '현업 실무자, 사업·서비스 기획자, 데이터 기반 보고·의사결정 담당자' },
+      { label: '기간', value: '14~16시간 (2일 집중 또는 PBL 코호트)' }
+    ],
+    sections: [
+      {
+        heading: '커리큘럼 · 진행 단계',
+        list: [
+          'TRACK A · AGENT WORKFLOW — 도메인 맥락 기반 에이전트 설계 및 사내 도구 구축: 업무 사슬(Task Chaining) 구간을 발굴해 프롬프트·사내 플랫폼·노코드 기반의 실무 에이전트를 직접 제작하고 검증합니다.',
+          'TRACK B · D3 DECISION DESIGN — 통계 직관 · 2줄 파이썬 · AI 협업 리포팅: 종속/독립변수 문제 정의(D1) → 2줄 마스터 코드 실행 및 p-value·R² 해석(D2) → So-What 래더링 기반 1-Page 리포트(D3)를 완성합니다.',
+          'TRACK C · QUALITY & AUDIT — AI 환각 검증과 비판적 의사결정 훈련: 생성형 AI의 분석 결과를 그대로 수용하지 않고 원천 데이터와 예외 조건으로 교차 검증하는 실무 습관을 내재화합니다.'
+        ]
+      },
+      {
+        heading: '기대 효과 · 달성 목표',
+        list: [
+          '단발성 질의응답을 넘어 연속된 업무 과업을 처리하는 도메인 에이전트 워크플로우를 구축한다.',
+          '비전공자도 데이터의 인과구조와 기초 통계량을 실무 언어로 번역해 의사결정 근거로 제시한다.',
+          '교육 종료 즉시 현업 보고서와 업무 파이프라인에 투입 가능한 산출물을 손에 쥔다.'
+        ]
+      },
+      {
+        heading: '랩리워크 차별화 포인트',
+        list: [
+          '사내 보안 환경 맞춤 설계: 코파일럿·사내 LLM·Google Colab 등 조직의 허용 환경에 맞춰 실습 스택을 유연하게 구성합니다.',
+          '문법 대신 문제 정의와 해석: 코딩 진입장벽은 마스터 템플릿으로 낮추고, 현업 가설 수립과 결과 검증에 집중합니다.',
+          '즉시 활용 산출물 중심: 수료가 목표가 아닌 실제 작동하는 에이전트 MVP와 1-Page 리포트 시연으로 마무리합니다.'
+        ]
+      },
+      {
+        heading: '핵심 산출물',
+        list: [
+          '내 업무 맞춤형 AI 에이전트 / 자동화 워크플로우 MVP',
+          '인간 최종 검토·예외 처리 체크리스트',
+          'D3 (Data-Driven Decision) 1-Page 인사이트 리포트'
+        ]
+      }
+    ],
+    relatedLinks: [
+      ...programLinks.filter(p => p.path !== '/programs/domain-agent-d3').map(p => ({ href: p.path, label: `다른 프로그램: ${p.label}` })),
+      { href: '/services', label: '전체 서비스 소개 보기' },
+      { href: '/blog', label: 'AX 연구 · 현장 인사이트 보기' }
     ]
   },
   {
     path: '/programs/ax-leadership',
+    eyebrow: 'FLAGSHIP · LEADERSHIP & CULTURE',
+    domainSubModule: 'DOMAIN · AX 역량·업무 재설계 (리더십·변화관리)',
     title: '04. AX 리더십 · 조직문화 변화관리 & 직무재설계 | 랩리워크',
     description: 'AI 전환기 심리적 안전감과 Desire 프리즘 기반 잡 크래프팅, 리더 1on1 코칭 가이드를 설계하는 변화관리 솔루션입니다.',
     keywords: ['AX 리더십', '조직문화 변화관리', '잡 크래프팅', 'Desire 프리즘', '1on1 코칭'],
     heading: 'AX 리더십 · 조직문화 변화관리 & 직무재설계',
-    bullets: [
-      '대상: 임원, 팀장·중간관리자, 조직문화 · HRD · 사내 변화관리자(CA)',
-      '기간: 1일 집중 (6~8시간) 또는 리더십 코칭 모듈형',
-      '산출물: Desire 프리즘 동기 진단 리포트, AI 협업 그라운드룰, 1on1 가이드북'
+    tagline: 'AI 도입기 구성원의 불안을 심리적 안전감과 자발적 직무 몰입(Job Crafting)으로 전환하는 리더십 솔루션입니다.',
+    summary: 'AI 전환의 성패는 기술 스펙이 아니라 구성원의 심리적 안전감과 리더의 학습 지향 행동에서 갈립니다. 자체 개발 동기 진단 도구(Desire 프리즘)와 잡 크래프팅 프레임워크를 기반으로 구성원이 AI를 위협이 아닌 성장 파트너로 재정의하게 돕고, 리더에게는 AI 시대 1on1 코칭 및 역할 재조정 실행 가이드를 제공합니다.',
+    meta: [
+      { label: '분류', value: '임원 · 리더 · 조직문화 변화관리' },
+      { label: '대상', value: '임원, 팀장·중간관리자, 조직문화 · HRD · 사내 변화관리자(CA)' },
+      { label: '기간', value: '1일 집중 (6~8시간) 또는 리더십 코칭 모듈형' }
+    ],
+    sections: [
+      {
+        heading: '커리큘럼 · 진행 단계',
+        list: [
+          'MODULE 01 · 심리적 안전감과 동기 진단 — Desire 프리즘 & AI 전환기 저항 관리: 6가지 핵심 직무 욕구(Design, Environment, Safety, Recognition, Identity, Enjoy)를 진단하고 AI 도입 불안을 효능감으로 전환합니다.',
+          'MODULE 02 · 리더의 역할 재설계 — AI 시대 잡 크래프팅과 팀 업무 재편 리더십: 과업·관계·인지의 3요소를 재해석해 팀원의 고부가가치 업무 집중을 지원하는 리더의 의사결정·위임 기준을 설계합니다.',
+          'MODULE 03 · 1on1 & 조직문화 정착 — AI 페르소나 시뮬레이션 기반 1on1 코칭: 저성과자·핵심인재·역할 변화 대상자 등 상황별 코칭 대화를 설계하고 AI 시대 팀 협업 규범을 수립합니다.'
+        ]
+      },
+      {
+        heading: '기대 효과 · 달성 목표',
+        list: [
+          'AI 도입 및 인력 재편 과정에서 나타나는 구성원의 방어적 저항과 번아웃 신호를 조기에 관리한다.',
+          '자체 개발 Desire 프리즘 진단을 통해 구성원별 동기 요인에 맞춘 직무재설계(Job Crafting) 전략을 세운다.',
+          '리더가 AI 결과물의 단순 검수자가 아닌 학습 분위기 설계자·코치로 역할 모델을 확립한다.'
+        ]
+      },
+      {
+        heading: '랩리워크 차별화 포인트',
+        list: [
+          '학술 연구 기반 변화관리: 구현과학·심리적 안전감·학습 지향 리더십 실증 연구를 현업 워크숍 언어로 번역했습니다.',
+          '15년+ 비즈니스 코칭 노하우 결합: 대기업 임원·팀장 1on1 및 갈등관리 전문 코치진이 퍼실리테이션에 직접 참여합니다.',
+          '실천형 결과물: 추상적 다짐 대신 현장에서 바로 쓰는 팀 협업 원칙과 리더 1on1 가이드북을 제작합니다.'
+        ]
+      },
+      {
+        heading: '핵심 산출물',
+        list: [
+          'Desire 프리즘 기반 개인·팀 동기 진단 리포트',
+          '팀 맞춤형 AI 협업 그라운드룰 · 컬처 덱 초안',
+          '리더용 AI 커넥티드 1on1 가이드북'
+        ]
+      }
+    ],
+    relatedLinks: [
+      ...programLinks.filter(p => p.path !== '/programs/ax-leadership').map(p => ({ href: p.path, label: `다른 프로그램: ${p.label}` })),
+      { href: '/services', label: '전체 서비스 소개 보기' },
+      { href: '/blog', label: 'AX 연구 · 현장 인사이트 보기' }
     ]
   }
 ];
 
 function serviceBody(route) {
+  const eyebrow = route.eyebrow || 'Lab Re:work · DOMAIN Solution';
+  const subModule = route.domainSubModule ? `<p style="color:#475569;font-size:14px">${escapeHtml(route.domainSubModule)}</p>` : '';
+  const tagline = route.tagline ? `<p><strong>${escapeHtml(route.tagline)}</strong></p>` : '';
+  const summary = route.summary ? `<p>${escapeHtml(route.summary)}</p>` : `<p><strong>${escapeHtml(route.description)}</strong></p>`;
+  const metaList = route.meta?.length
+    ? `<section><h2>기본 안내</h2><ul>${route.meta.map(m => `<li><strong>${escapeHtml(m.label)}:</strong> ${escapeHtml(m.value)}</li>`).join('\n')}</ul></section>`
+    : '';
+  const sections = (route.sections || []).map(section => `
+    <section>
+      <h2>${escapeHtml(section.heading)}</h2>
+      ${section.list ? `<ul>${section.list.map(item => `<li>${escapeHtml(item)}</li>`).join('\n')}</ul>` : ''}
+      ${section.items ? `<ul>${section.items.map(item => `<li><a href="${item.href}"><strong>${escapeHtml(item.title)}</strong></a>: ${escapeHtml(item.text)}</li>`).join('\n')}</ul>` : ''}
+    </section>`).join('\n');
+  const related = route.relatedLinks?.length
+    ? `<section><h2>함께 보기</h2><ul>${route.relatedLinks.map(link => `<li><a href="${link.href}">${escapeHtml(link.label)}</a></li>`).join('\n')}</ul></section>`
+    : '';
+
   return layout(`
     <article>
-      <p style="color:#1d4ed8;font-weight:700">Lab Re:work · DOMAIN Solution</p>
+      <p style="color:#1d4ed8;font-weight:700">${escapeHtml(eyebrow)}</p>
+      ${subModule}
       <h1>${escapeHtml(route.heading)}</h1>
-      <p><strong>${escapeHtml(route.description)}</strong></p>
-      <ul>${route.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('\n')}</ul>
-      <p><a href="/services">전체 서비스 보기</a> · <a href="mailto:${site.email}">도입 문의 (${site.email})</a></p>
+      ${tagline}
+      ${summary}
+      ${metaList}
+      ${sections}
+      ${related}
+      <section>
+        <h2>도입 · 교육 문의</h2>
+        <p><a href="/services">전체 서비스 보기</a> · <a href="mailto:${site.email}">도입 문의 (${site.email})</a></p>
+      </section>
     </article>`);
+}
+
+function homeBody() {
+  const allEntries = [...posts, ...fieldNotePosts]
+    .sort((a, b) => b.datePublished.localeCompare(a.datePublished))
+    .slice(0, 10);
+
+  return layout(`
+    <section>
+      <p style="color:#1d4ed8;font-weight:700">기업의 AI 전환, 지금 가장 막막한 과제</p>
+      <h1>AI로 달라진 업무 환경, 일의 재구성과 인력 재배치는 어떻게 해야 할까요?</h1>
+      <p>랩리워크는 자체 방법론 <strong>DOMAIN</strong>으로 팀의 업무 재구성부터 성과 기준까지 설계합니다. Domain First, AI Inside.</p>
+      <ul>
+        ${heroMetrics.map(m => `<li><strong>${escapeHtml(m.value)}</strong> ${escapeHtml(m.label)}</li>`).join('\n')}
+      </ul>
+    </section>
+    <section>
+      <h2>왜 지금 일의 재구성이 필요한가</h2>
+      ${marketShifts.map(s => `
+        <article>
+          <h3>${escapeHtml(s.number)}. ${escapeHtml(s.title)}</h3>
+          <p>${escapeHtml(s.summary)}</p>
+          <p><strong>전환 방향:</strong> ${escapeHtml(s.implication)}</p>
+        </article>`).join('\n')}
+    </section>
+    <section>
+      <h2>DOMAIN 6단계 방법론</h2>
+      <ol>
+        ${domainSteps.map(s => `<li><strong>${escapeHtml(s.letter)}. ${escapeHtml(s.name)} (${escapeHtml(s.title)} · ${escapeHtml(s.phase)})</strong>: ${escapeHtml(s.description)} [산출물: ${escapeHtml(s.deliverable)}]</li>`).join('\n')}
+      </ol>
+      <h3>과업 4분류 기준</h3>
+      <ul>
+        ${taskQuadrant.map(q => `<li><strong>${escapeHtml(q.label)}</strong>: ${escapeHtml(q.criterion)} → ${escapeHtml(q.action)}</li>`).join('\n')}
+      </ul>
+      <h3>구성원–AI 3대 KPI 통합 성과관리</h3>
+      <ul>
+        ${threeKpiRows.map(k => `<li><strong>${escapeHtml(k.name)}</strong> (${escapeHtml(k.target)}): ${escapeHtml(k.purpose)} — ${escapeHtml(k.examples)}</li>`).join('\n')}
+      </ul>
+    </section>
+    <section>
+      <h2>핵심 프로그램 4종</h2>
+      <ul>
+        ${programLinks.map(p => `<li><a href="${p.path}"><strong>${escapeHtml(p.label)}</strong></a></li>`).join('\n')}
+      </ul>
+    </section>
+    <section>
+      <h2>핵심 서비스 영역</h2>
+      <ul>
+        ${serviceCards.map(s => `<li><a href="${s.href}"><strong>${escapeHtml(s.title)}</strong></a> (${escapeHtml(s.domainSubModule)}): ${escapeHtml(s.description)}</li>`).join('\n')}
+      </ul>
+      <p><a href="/services">서비스 전체 보기</a></p>
+    </section>
+    <section>
+      <h2>랩리워크 전문가 그룹</h2>
+      <ul>
+        ${expertsSummary.map(e => `<li><strong>${escapeHtml(e.name)}</strong> — ${escapeHtml(e.title)}: ${escapeHtml(e.summary)}</li>`).join('\n')}
+      </ul>
+    </section>
+    <section>
+      <h2>최신 AX 연구 · 현장 인사이트</h2>
+      <ul>
+        ${allEntries.map(entry => `<li><a href="${entry.path}">${escapeHtml(entry.title)}</a> (${escapeHtml(entry.category)} · ${escapeHtml(entry.datePublished)})</li>`).join('\n')}
+      </ul>
+      <p><a href="/blog">전체 인사이트 보기</a></p>
+    </section>
+    <section>
+      <h2>자주 묻는 질문</h2>
+      ${homeFaqs.map(faq => `<article><h3>${escapeHtml(faq.question)}</h3><p>${escapeHtml(faq.answer)}</p></article>`).join('\n')}
+    </section>
+    <section>
+      <h2>도입 · 교육 문의</h2>
+      <p>이메일: <a href="mailto:${site.email}">${site.email}</a></p>
+    </section>`);
+}
+
+function escapeXml(value) {
+  return String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&apos;');
+}
+
+function toRfc822(dateStr) {
+  const date = new Date(`${dateStr}T09:00:00+09:00`);
+  if (Number.isNaN(date.getTime())) {
+    throw new Error(`Invalid datePublished for RSS feed: ${dateStr}`);
+  }
+  return date.toUTCString();
+}
+
+function buildRssXml(entries) {
+  const lastBuildDate = entries.length ? toRfc822(entries[0].datePublished) : new Date().toUTCString();
+  const items = entries.map(entry => {
+    const link = `${site.url}${entry.path}`;
+    const bodyText = [
+      entry.description,
+      ...entry.sections.flatMap(section => section.paragraphs)
+    ].join('\n\n');
+    return `  <item>
+    <title>${escapeXml(entry.title)}</title>
+    <link>${escapeXml(link)}</link>
+    <guid isPermaLink="true">${escapeXml(link)}</guid>
+    <pubDate>${toRfc822(entry.datePublished)}</pubDate>
+    <category>${escapeXml(entry.category)}</category>
+    <author>${escapeXml(`${site.email} (${site.name})`)}</author>
+    <description>${escapeXml(bodyText)}</description>
+  </item>`;
+  }).join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>${escapeXml('랩리워크 (Lab Re:work) — AX 연구 · 현장 인사이트')}</title>
+  <link>${escapeXml(`${site.url}/blog`)}</link>
+  <description>${escapeXml(blogPage.description)}</description>
+  <language>ko</language>
+  <lastBuildDate>${lastBuildDate}</lastBuildDate>
+  <atom:link href="${escapeXml(`${site.url}/rss.xml`)}" rel="self" type="application/rss+xml" />
+${items}
+</channel>
+</rss>
+`;
 }
 
 function serviceSchema(route) {
@@ -1473,6 +2039,8 @@ function serviceSchema(route) {
     }
   };
 }
+
+await writeRoute('/', shell.replace('<div id="root"></div>', `<div id="root">${homeBody()}</div>`));
 
 for (const route of serviceRoutes) {
   const parentName = route.path.startsWith('/programs/') ? '핵심 프로그램' : '서비스';
@@ -1523,4 +2091,8 @@ for (const post of posts) {
   ], articleBody(post)));
 }
 
-console.log(`Prerendered SEO routes: ${serviceRoutes.map(r => r.path).join(', ')}, /blog, ${fieldNotePosts.map(post => post.path).join(', ')}, ${posts.map(post => post.path).join(', ')}`);
+const allRssEntries = [...posts, ...fieldNotePosts].sort((a, b) => b.datePublished.localeCompare(a.datePublished));
+await writeFile(join(dist, 'rss.xml'), buildRssXml(allRssEntries), 'utf8');
+
+console.log(`Prerendered SEO routes: / (home), ${serviceRoutes.map(r => r.path).join(', ')}, /blog, ${fieldNotePosts.map(post => post.path).join(', ')}, ${posts.map(post => post.path).join(', ')}`);
+console.log(`Generated RSS feed: /rss.xml (${allRssEntries.length} items)`);
