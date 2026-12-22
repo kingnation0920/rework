@@ -16,6 +16,59 @@ const site = {
 
 const posts = [
   {
+    path: '/blog/from-individual-ai-productivity-to-firm-ax-performance',
+    title: '직원은 AI로 빨라졌는데 회사는 왜 그대로일까: 개인 생산성을 기업 성과로 잇는 기업 AX 설계',
+    description: '2026 AX in Action 기조강연(강효석 서울대 교수)과 실증 연구를 바탕으로, AI 역량의 울퉁불퉁한 경계와 번아웃 역설을 넘어 개인 생산성을 조직 수익성으로 연결하는 기업 AX 설계 기준을 정리합니다.',
+    category: '워크 리디자인',
+    datePublished: '2026-12-23',
+    dateModified: '2026-12-23',
+    author: '김기현',
+    keywords: ['기업 AX', '워크 리디자인', '생산성 J커브', '업무 재설계', 'DOMAIN 6단계'],
+    sections: [
+      {
+        heading: '기업 AX란 무엇인가',
+        paragraphs: [
+          '직원 개개인이 생성형 AI로 문서를 빠르게 작성해도 업무 연결 방식과 의사결정 구조가 그대로면 기업 전체의 수익성과 고객 가치는 개선되지 않습니다. AI 역량은 울퉁불퉁한 경계를 가지며, 경계 밖 업무에 무분별하게 쓰면 오류율이 높아지고 오히려 업무 강도와 인지적 피로를 키우는 역설이 발생합니다.',
+          '기업 AX란 직원에게 AI 도구를 나누어 주는 수준에 머물지 않고, 개인이 아낀 시간과 확장된 역량을 업무 흐름 재설계, 권한과 책임 재배분, 고유 데이터 결합을 통해 실제 사업 성과로 연결하는 전환 과정을 말합니다.'
+        ]
+      },
+      {
+        heading: '울퉁불퉁한 경계와 더 바빠지는 조직의 역설',
+        paragraphs: [
+          '2026년 12월 2일 AX in Action 기조강연에서 강효석 서울대 교수는 AI 역량의 울퉁불퉁한 경계를 짚었습니다. 경계 안 과업에서는 완수량이 12.2%, 속도가 25.1% 늘고 저숙련자(+43%)의 상승 폭이 컸지만, 경계 밖 복합 판단 과업에서는 적절한 해답 확률이 19%포인트 떨어졌습니다.'
+        ]
+      },
+      {
+        heading: '무형 자산과 조직 재설계가 성과를 만든다는 연구',
+        paragraphs: [
+          '델아쿠아 등(2026)의 현장 실험은 AI 경계 안팎 구분 없는 활용의 위험을 입증했고, 브린욜프슨과 록, 사이버슨(2020)은 생산성 J커브 이론을 통해 무형 자산 투자가 쌓여야 기업 단위 수확이 시작됨을 보였습니다. 버호프 등(2019) 역시 조직 구조와 성과 지표를 함께 바꾸어야 경쟁우위가 생긴다고 정리했습니다.'
+        ]
+      },
+      {
+        heading: '개인의 속도를 기업의 실적으로 잇는 랩리워크의 기업 AX',
+        paragraphs: [
+          '랩리워크는 DOMAIN 6단계 방법론과 3대 KPI 구조를 결합해 AI 경계 안의 위임 영역과 경계 밖 인간 검증 영역을 구분하고, 절감 시간을 숙련자 검증 역량과 신규 고객 가치 창출에 재투자하도록 설계합니다.'
+        ]
+      },
+      {
+        heading: '자주 묻는 질문',
+        paragraphs: [
+          '개인 실험은 열어 두되 오류 위험이 큰 복합 판단 영역만 명확히 선을 긋고 부서 단위의 보고 절차와 업무 연결 방식을 병행해 다듬어 가야 합니다. 번아웃을 막으려면 없앨 보고서와 회의를 먼저 줄인 뒤 남는 시간을 핵심 의사결정 검증 시간으로 공식 배정해야 합니다.'
+        ]
+      }
+    ],
+    takeaways: [
+      'AI 역량은 울퉁불퉁한 경계를 가지므로 경계 안 과업은 위임하고 경계 밖 복합 판단은 사람이 검증해야 합니다.',
+      '절감된 시간에 더 많은 요청을 얹으면 기업 성과는 정체되고 업무 강도와 인지적 피로, 학습 저해만 커집니다.',
+      '생산성 J커브를 넘으려면 무형의 업무 재설계, 3대 KPI, 자원 재투자 기준을 갖춘 기업 AX가 필요합니다.'
+    ],
+    citations: [
+      { text: "Dell'Acqua, F., McFowland, E., Mollick, E., Lifshitz-Assaf, H., Kellogg, K. C., & Rajendran, S. (2026). Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality. Organization Science.", url: 'https://doi.org/10.1287/orsc.2025.21838' },
+      { text: 'Brynjolfsson, E., Rock, D., & Syverson, C. (2020). The Productivity J-Curve: How Intangibles Complement General Purpose Technologies. American Economic Journal: Macroeconomics.', url: 'https://doi.org/10.1257/mac.20180386' },
+      { text: 'Verhoef, P. C., Broekhuizen, T., Bart, Y., Bhattacharya, A., Dong, J. Q., Fabian, N., & Haenlein, M. (2019). Digital transformation: A multidisciplinary reflection and research agenda. Journal of Business Research.', url: 'https://doi.org/10.1016/j.jbusres.2019.09.022' }
+    ]
+  },
+  {
     path: '/blog/conflict-intelligent-leadership-cloud-problems-ax',
     title: '시계 문제처럼 풀려다 조직이 멈추는 이유: AI 전환기 갈등을 성과로 바꾸는 갈등지능형 리더십',
     description: '2026 동아비즈니스포럼 피터 콜먼 컬럼비아대 교수 강연과 메타분석 연구를 바탕으로, AI 전환기 반복 갈등을 단순 조율이 아닌 구조와 면역력의 관점으로 푸는 갈등지능형 리더십 전략을 정리합니다.',
