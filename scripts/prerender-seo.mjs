@@ -977,6 +977,111 @@ const blogPage = {
 
 const fieldNotePosts = [
   {
+    path: '/field-notes/dongbu-women-2026-ax-training-award-review',
+    title: '서울특별시동부여성발전센터 운영평가 S등급과 함께한 1년: 랩리워크 AX 직무교육 2개 과정 회고',
+    description: '2026년 서울특별시동부여성발전센터 성과보고회에서 랩리워크 윤지연 파트너가 최고의 강의상(우수상)을 수상했습니다. 1·2과정 총 580시간 AX 직무교육 성과와 서울시 S등급·전국 상위 10% A등급을 거둔 센터의 운영 생태계를 기록합니다.',
+    category: '교육 운영 사례',
+    datePublished: '2026-12-23',
+    dateModified: '2026-12-23',
+    location: '서울특별시동부여성발전센터',
+    author: '랩리워크',
+    keywords: ['AX 직무교육', '서울특별시동부여성발전센터', 'AI 데이터 기반 서비스 기획자', 'AX융합 데이터 기반 기획자', '동부여성경력온센터', '교육 운영 사례', '랩리워크'],
+    applicationGuide: '서울특별시동부여성발전센터(동부여성경력온센터)의 2026년 기관 성과 공지와 향후 AX·데이터·취업 교육과정 모집 안내는 공식 홈페이지에서 확인하실 수 있습니다.',
+    link: {
+      label: '서울특별시동부여성발전센터 공식 홈페이지 보기',
+      href: 'https://dongbu.seoulcareerup.or.kr/'
+    },
+    sections: [
+      {
+        heading: '최고의 강의상 수상과 현장형 AX 직무교육의 출발점',
+        paragraphs: [
+          '2026년 12월 23일 서울특별시동부여성발전센터 성과보고회에서 랩리워크 윤지연 파트너가 올해 두 개 장기 AX 과정을 대표해 최고의 강의상(우수상)을 수상했습니다. 총 580시간으로 운영한 1·2과정은 2과정 전원 100% 수료와 서울시 빅데이터 활용 경진대회 창업부문 대상 등 현장 결과로 이어졌습니다.',
+          '2026년 12월 23일 오전, 서울특별시동부여성발전센터 2층 대강당에서 열린 성과보고 및 송년행사 동부와 함께하는 여정, 모두가 빛나는 순간 자리에서 올해 두 개의 장기 AI·데이터 교육과정을 이끈 랩리워크 윤지연 파트너가 대표로 최고의 강의상, 상장명 우수상(제2026-015호)을 받았습니다.',
+          '현장형 AX 직무교육이란 생성형 AI 도구 기능을 단편적으로 익히는 데 그치지 않고, 학습자의 기존 직무 경험과 데이터 분석, 문제 정의, 포트폴리오 산출까지 한 흐름으로 잇는 전환 교육을 말합니다.'
+        ],
+        image: {
+          src: '/field-notes/dongbu-2026-ceremony-02-stage-screen.webp',
+          alt: '2026년 서울특별시동부여성발전센터 성과보고회에서 최고의 강의상 시상 무대에 오른 랩리워크 윤지연 파트너 모습',
+          caption: '2026년 12월 23일 동부여성발전센터 성과보고 및 송년행사 최고의 강의상 시상 현장'
+        }
+      },
+      {
+        heading: '총 580시간의 두 과정, 현장에서 확인한 결과',
+        paragraphs: [
+          '2026년 랩리워크는 서울특별시동부여성발전센터에서 성평등가족부와 서울시가 지원한 두 개의 장기 국비 과정을 연속 운영했습니다. 3월 27일부터 7월 16일까지 열린 1과정 AX융합 데이터 기반 기획자는 총 300시간 규모로 전체의 약 33%를 프로젝트 기반 학습으로 편성했고, 5월 29일부터 9월 8일까지 진행된 2과정 AI 데이터 기반 서비스 기획자는 비전공·경력 전환 학습자에 맞춘 280시간 실무 과정이었습니다.',
+          '1과정 교육생들은 2026 서울시 빅데이터 활용 경진대회 창업부문 대상과 2026 청년 블루푸드테크 아이템 경진대회 최우수상을 받았고, 2과정은 15주 280시간 일정에도 교육생 전원 100% 수료로 마무리됐습니다.'
+        ],
+        image: {
+          src: '/field-notes/dongbu-2026-ceremony-03-award-moment.webp',
+          alt: '2026년 동부여성발전센터 성과보고회에서 랩리워크 윤지연 파트너가 우수상 상장과 꽃다발을 전달받는 모습',
+          caption: '1·2과정 총 580시간 운영 강사진을 대표해 우수상 상장과 꽃다발을 수상하는 랩리워크 윤지연 파트너'
+        }
+      },
+      {
+        heading: '서울시 S등급과 전국 상위 10% A등급, 센터의 운영 생태계',
+        paragraphs: [
+          '서울특별시동부여성발전센터는 2026년 서울시 여성인력개발기관 운영평가 최고 등급인 S등급(최우수기관)을 달성했습니다. 또한 2026년 12월 1일 새 이름으로 출범한 동부여성경력온센터(구 동부새일센터)는 2026년(2025년 실적) 전국 경력온센터 사업평가에서 일반형 132개소 중 상위 10%인 14개소에만 주어지는 최우수 A등급을 받았습니다.',
+          '한국코치협회 주관 제23회 대한민국 코칭컨페스티벌 2026 코칭문화 확산 우수기관상과 광진구청 양성평등 유공자 단체상 표창, 대학·IT 기업 3자 취업연계 협약과 전담 취업상담사의 코칭·사후관리가 맞물려 장기 AX 직무교육의 완주를 뒷받침했습니다.'
+        ],
+        image: {
+          src: '/field-notes/dongbu-2026-ceremony-01-program.webp',
+          alt: '2026년 12월 23일 동부여성발전센터 성과보고 및 송년행사 현수막과 프로그램 안내 티켓',
+          caption: '동부와 함께하는 여정, 모두가 빛나는 순간 — 2026년 동부여성발전센터 성과보고회 및 송년행사 현장'
+        }
+      },
+      {
+        heading: '비전공 경력 전환자가 완주한 설계 원리와 연구 근거',
+        paragraphs: [
+          '2과정 시작 전 사전 코호트와 학습 수요를 텍스트 마이닝으로 분석한 결과, 비IT 전공이 76%인 집단에서 실무 역량 갈증(53%)과 정서적 안전·동기 요구(37%)가 함께 높았습니다. 모란디니 등(2023), 가녜 등(2022), 리(2022)의 연구 역시 기술 기능 전달을 넘어 횡단 역량과 유능감·자율성·관계성을 지탱하는 구조화된 학습 경로가 AI 전환기 재교육의 핵심임을 보여 줍니다.',
+          '랩리워크는 DOMAIN 6단계의 과업 분해(Discover)·판단 기준 객관화(Objectify)와 D3 데이터 기반 의사결정 구조를 녹이고 중간 익명 피드백으로 속도를 조율해 비전공 기획자의 실무 자신감과 완주율을 끌어올렸습니다.'
+        ],
+        image: {
+          src: '/field-notes/dongbu-2026-course-05-feedback-notes.webp',
+          alt: '2026년 AI 데이터 기반 서비스 기획자 과정 교육생들이 작성한 익명 중간 피드백 포스트잇 메모',
+          caption: '과정 중간 점검에서 모인 교육생 익명 피드백 메모 — 체계적인 커리큘럼과 팀·강사진 협업에 대한 현장 반응'
+        }
+      },
+      {
+        heading: '자주 묻는 질문',
+        paragraphs: [
+          '비전공자나 경력 전환 희망자도 AX 직무교육으로 데이터 기반 기획자가 될 수 있나요? 가능합니다. 처음부터 코딩 문법을 깊게 암기하기보다 이미 쌓아 온 직무 맥락을 출발점으로 데이터 수집, 해석, 시각화, 기획서 작성까지 단계적으로 잇는 설계가 효과적입니다. 실제 동부여성발전센터 2과정에서도 비IT 전공이 76%였지만 전원 수료로 과정을 마쳤습니다.',
+          '기관이 단기 AI 특강 대신 프로젝트형 AX 직무교육을 운영하면 무엇이 달라지나요? 단기 특강은 도구 체험에 머물러 취업이나 현업 적용으로 이어지기 어렵습니다. 반면 문제 정의, 데이터 분석, 포트폴리오 발표, 피드백 코칭을 한 흐름으로 묶은 프로젝트형 운영은 완주율과 만족도를 높이고 경진대회 수상 같은 검증 가능한 산출물을 만듭니다.'
+        ]
+      },
+      {
+        heading: '핵심 정리',
+        paragraphs: [
+          '2026년 12월 23일 동부여성발전센터 성과보고회에서 랩리워크 윤지연 파트너가 총 580시간 장기 AX 과정 공로로 최고의 강의상(우수상)을 수상했습니다.',
+          '서울시 S등급, 전국 경력온센터 상위 10% A등급, 코칭문화 확산 우수기관상을 받은 센터의 운영 생태계와 프로젝트형 설계가 맞물려 2과정 전원 수료와 서울시 빅데이터 경진대회 대상 등의 결과를 냈습니다.',
+          '비전공·경력 전환 학습자의 AI 전환은 기능 암기보다 도메인 문제 해결, 횡단 역량, 유능감·관계성을 지탱하는 학습 설계에서 성패가 갈립니다.'
+        ]
+      }
+    ],
+    poster: {
+      src: '/field-notes/dongbu-2026-ceremony-04-certificate.webp',
+      alt: '서울특별시동부여성발전센터 직업훈련강사 윤지연 우수상 상장 제2026-015호',
+      caption: '직업교육훈련과정 활성화 및 교육생 만족도 향상 공로를 인정받은 제2026-015호 우수상 상장 (2026년 12월 23일)'
+    },
+    faqs: [
+      {
+        question: '비전공자나 경력 전환 희망자도 AX 직무교육으로 데이터 기반 기획자가 될 수 있나요?',
+        answer: '가능합니다. 처음부터 코딩 문법을 깊게 암기하기보다 이미 쌓아 온 직무 맥락을 출발점으로 데이터 수집, 해석, 시각화, 기획서 작성까지 단계적으로 잇는 설계가 효과적입니다. 실제 동부여성발전센터 2과정에서도 비IT 전공이 76%였지만 전원 수료로 과정을 마쳤습니다.'
+      },
+      {
+        question: '기관이 단기 AI 특강 대신 프로젝트형 AX 직무교육을 운영하면 무엇이 달라지나요?',
+        answer: '단기 특강은 도구 체험에 머물러 취업이나 현업 적용으로 이어지기 어렵습니다. 반면 문제 정의, 데이터 분석, 포트폴리오 발표, 피드백 코칭을 한 흐름으로 묶은 프로젝트형 운영은 완주율과 만족도를 높이고 경진대회 수상 같은 검증 가능한 산출물을 만듭니다.'
+      }
+    ],
+    citations: [
+      { text: '서울특별시동부여성발전센터 2026년 서울시 운영평가 S등급 달성 공지', url: 'https://dongbu.seoulcareerup.or.kr/dongbu/common/bbs/selectBBS.do?bbs_code=B0454&bbs_seq=145625' },
+      { text: '동부여성경력온센터 2026년 전국경력온센터 사업평가 A등급 달성 공지', url: 'https://dongbu.seoulcareerup.or.kr/dongbu/common/bbs/selectBBS.do?bbs_code=B0454&bbs_seq=145733' },
+      { text: '제23회 대한민국 코칭컨페스티벌 2026 코칭문화 확산 우수기관상 수상 공지', url: 'https://dongbu.seoulcareerup.or.kr/dongbu/common/bbs/selectBBS.do?bbs_code=B0454&bbs_seq=145508' },
+      { text: 'Morandini et al. (2023) Upskilling and Reskilling in Organisations', url: 'https://doi.org/10.28945/5078' },
+      { text: 'Gagné et al. (2022) Understanding and shaping the future of work with self-determination theory', url: 'https://doi.org/10.1038/s44159-022-00056-w' },
+      { text: 'Li (2022) Reskilling and Upskilling the Future-ready Workforce for Industry 4.0 and Beyond', url: 'https://doi.org/10.1007/s10796-022-10308-y' }
+    ]
+  },
+  {
     path: '/field-notes/dongbu-women-ax-data-planner-course',
     title: 'AX 시대의 기획자는 데이터를 읽고, AI와 함께 설계하는 사람입니다',
     description: '2026년 서울특별시동부여성발전센터에서 진행되는 AX융합 데이터 기반 기획자 교육 현장을 기록합니다. AI 리터러시, 파이썬 데이터 분석, 데이터 기반 기획과 취업 포트폴리오 역량을 다룹니다.',
@@ -1161,6 +1266,7 @@ function injectMeta(html, route, schemaScripts, bodyHtml) {
     .replace(/<meta property="og:type"[^>]*>\s*/g, '')
     .replace(/<meta name="twitter:title"[^>]*>\s*/g, '')
     .replace(/<meta name="twitter:description"[^>]*>\s*/g, '')
+    .replace(/<script type="application\/ld\+json">\s*\{[\s\S]*?"@type"\s*:\s*"FAQPage"[\s\S]*?<\/script>\s*/g, '')
     .replace('</head>', `${headExtra}\n</head>`)
     .replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`);
 }
@@ -1283,8 +1389,8 @@ function articleSchema(post) {
 function fieldNotePostSchema(post) {
   const canonical = `${site.url}${post.path}`;
   const images = [
-    ...(post.poster ? [post.poster.src] : []),
-    ...post.sections.flatMap(section => section.image ? [section.image.src] : [])
+    ...post.sections.flatMap(section => section.image ? [section.image.src] : []),
+    ...(post.poster ? [post.poster.src] : [])
   ].map(absoluteUrl);
 
   return {
@@ -1301,7 +1407,7 @@ function fieldNotePostSchema(post) {
     keywords: post.keywords,
     image: images,
     author: {
-      '@type': 'Person',
+      '@type': post.author === site.name ? 'Organization' : 'Person',
       name: post.author
     },
     publisher: {
@@ -1311,6 +1417,7 @@ function fieldNotePostSchema(post) {
       url: site.url,
       email: site.email
     },
+    ...(post.citations?.length ? { citation: post.citations.map(c => c.url) } : {}),
     about: post.keywords.map(keyword => ({ '@type': 'Thing', name: keyword })),
     articleBody: stripTags(fieldNotePostBody(post))
   };
@@ -2070,7 +2177,7 @@ await writeRoute('/blog', injectMeta(shell, blogPage, [
 ], blogBody()));
 
 for (const post of fieldNotePosts) {
-  await writeRoute(post.path, injectMeta(shell, post, [
+  const schemas = [
     jsonScript(fieldNotePostSchema(post)),
     jsonScript({
       '@context': 'https://schema.org',
@@ -2081,7 +2188,22 @@ for (const post of fieldNotePosts) {
         { '@type': 'ListItem', position: 3, name: post.title, item: `${site.url}${post.path}` }
       ]
     })
-  ], fieldNotePostBody(post)));
+  ];
+  if (post.faqs?.length) {
+    schemas.push(jsonScript({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: post.faqs.map(faq => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer
+        }
+      }))
+    }));
+  }
+  await writeRoute(post.path, injectMeta(shell, post, schemas, fieldNotePostBody(post)));
 }
 
 for (const post of posts) {

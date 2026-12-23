@@ -327,7 +327,8 @@ export function FieldNotePostPage({ path }: { path: string }) {
   if (!post) return <NotFoundPage />;
 
   const relatedProgram =
-    post.slug === 'dongbu-women-ax-data-planner-course'
+    post.slug === 'dongbu-women-ax-data-planner-course' ||
+    post.slug === 'dongbu-women-2026-ax-training-award-review'
       ? CORE_PROGRAMS.find(p => p.slug === 'domain-agent-d3') || CORE_PROGRAMS[2]
       : CORE_PROGRAMS.find(p => p.slug === 'work-redesign') || CORE_PROGRAMS[0];
 
@@ -371,7 +372,15 @@ export function FieldNotePostPage({ path }: { path: string }) {
                 </div>
                 {section.image && (
                   <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-                    <img src={section.image.src} alt={section.image.alt} className="w-full aspect-[16/9] object-cover" />
+                    <img
+                      src={section.image.src}
+                      alt={section.image.alt}
+                      className={
+                        section.image.fit === 'contain'
+                          ? 'max-h-[720px] w-full object-contain bg-slate-50'
+                          : 'w-full aspect-[16/9] object-cover'
+                      }
+                    />
                     <figcaption className="px-5 py-3.5 text-xs text-[#64748B]">{section.image.caption}</figcaption>
                   </figure>
                 )}

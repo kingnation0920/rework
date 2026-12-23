@@ -37,6 +37,10 @@ Primary audience: Korean enterprises, executives, HR/HRD leaders, organizational
 
 ## Field Insights
 
+- 서울특별시동부여성발전센터 운영평가 S등급과 함께한 1년: 랩리워크 AX 직무교육 2개 과정 회고
+  https://www.labrework.com/field-notes/dongbu-women-2026-ax-training-award-review
+  Summary: Korean year-end field note recording Lab Re:work Partner Jiyeon Yoon's Best Lecture Award (Excellence Award No. 2026-015) on December 23, 2026 at Seoul Dongbu Women's Development Center, reviewing 580 total hours across two national-funded AX courses (300h AX-converged data planner & 280h AI data-based service planner with 100% completion and Seoul Big Data Competition startup grand prize), alongside the center's 2026 Seoul S-grade evaluation, top-10% national Career-ON Center A-grade, and Korea Coaching Association institutional excellence award, grounded in Morandini et al. (2023), Gagné et al. (2022), and Li (2022).
+
 - AX 시대의 기획자는 데이터를 읽고, AI와 함께 설계하는 사람입니다
   https://www.labrework.com/field-notes/dongbu-women-ax-data-planner-course
   Summary: Korean field note from the 2026 Seoul Dongbu Women's Development Center AX-converged data-based planner course. Covers AI literacy, Python data analysis, data-driven planning, design thinking, presentation, portfolio development, and employability with OpenAlex-based research references.
