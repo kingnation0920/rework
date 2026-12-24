@@ -51,6 +51,10 @@ Primary audience: Korean enterprises, executives, HR/HRD leaders, organizational
 
 ## Blog Articles
 
+- 기업의 94%가 ROI를 못 보는 진짜 이유: 에이전틱 AI를 수익으로 바꾸는 3단계 플레이북
+  https://www.labrework.com/blog/agentic-ai-probabilistic-meets-deterministic-enterprise-roi
+  Summary: Korean article on why 94% of enterprises struggle to capture AI ROI and how to combine probabilistic agentic AI with deterministic enterprise systems (data, rules, permissions, governance) through a 3-stage playbook (Quick & Focused, Expand, Optimize), drawing on Geunmyeong Kim's 2026 AX in Action workshop and research by Shneiderman (2020), Barredo Arrieta et al. (2019), and Warner & Wäger (2018), integrated with Lab Re:work's DOMAIN Accountable/Integrate stages and D3 decision framework.
+
 - 직원은 AI로 빨라졌는데 회사는 왜 그대로일까: 개인 생산성을 기업 성과로 잇는 기업 AX 설계
   https://www.labrework.com/blog/from-individual-ai-productivity-to-firm-ax-performance
   Summary: Korean article on bridging the gap between individual AI productivity and firm-level performance, drawing on Hyoseok Kang's 2026 AX in Action keynote (jagged frontier, work intensification/burnout paradox, cognitive surrender) and research by Dell'Acqua et al. (2026), Brynjolfsson, Rock & Syverson (2020), and Verhoef et al. (2019), integrated with Lab Re:work's DOMAIN 6-step methodology and 3-KPI framework.

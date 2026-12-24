@@ -16,6 +16,76 @@ const site = {
 
 const posts = [
   {
+    path: '/blog/agentic-ai-probabilistic-meets-deterministic-enterprise-roi',
+    title: '기업의 94%가 ROI를 못 보는 진짜 이유: 에이전틱 AI를 수익으로 바꾸는 3단계 플레이북',
+    description: '2026 AX in Action 워크숍(김근명 세일즈포스 아키텍트)과 인간 중심 AI 연구를 바탕으로, 확률론적 에이전틱 AI와 결정론적 핵심 시스템을 결합해 실질 ROI를 만드는 3단계 설계 원칙을 정리합니다.',
+    category: '워크 리디자인',
+    datePublished: '2026-12-25',
+    dateModified: '2026-12-25',
+    author: '랩리워크',
+    keywords: ['에이전틱 AI', '결정론적 시스템', 'ROI', '워크 리디자인', '도메인 AI 에이전트', 'DOMAIN 6단계'],
+    sections: [
+      {
+        heading: '에이전틱 AI란 무엇인가',
+        paragraphs: [
+          '최신 거대언어모델을 사내에 붙여도 기업 규칙과 데이터 권한을 담은 핵심 시스템과 맞물리지 않으면 비즈니스 수익으로 이어지지 않습니다. 가능성을 제안하는 확률론적 에이전틱 AI와 허용 여부를 판정하는 결정론적 업무 시스템이 한 플랫폼에서 함께 작동해야 안전한 확장이 가능합니다.',
+          '에이전틱 AI란 단순히 질문에 문장으로 답하는 챗봇을 넘어, 정해진 목표를 수행하기 위해 사내 데이터와 업무 규칙에 접근하고 판단과 실행 단계를 스스로 연결해 나가는 자율형 인공지능 체계를 말합니다.'
+        ]
+      },
+      {
+        heading: '확률론적 제안과 결정론적 판정의 결합',
+        paragraphs: [
+          '2026년 12월 2일 AX in Action 포럼 워크숍에서 김근명 엔터프라이즈 아키텍트는 기업의 94%가 아직 AI 도입으로 뚜렷한 투자 대비 수익을 거두지 못하고 있다는 현실을 짚었습니다. 언어모델이 가능성을 제안하는 확률론적 도구라면, 회사 정책과 예산·권한·보안을 지키는 일은 결정론적 시스템의 몫입니다.'
+        ]
+      },
+      {
+        heading: '실제 수익을 만든 3단계 실행 플레이북',
+        paragraphs: [
+          '작고 명확한 현업 과업에 빠르게 집중해 검증하고(Quick & Focused), 인접 부서와 업무로 넓힌 뒤(Expand), 결과를 지속적으로 측정해 규칙과 데이터를 다듬는 운영 순환(Optimize)을 돌려야 ROI가 유지됩니다. 해외 금융·항공·스마트홈 사례들도 이 주기를 통해 처리 기간 단축과 90% 안팎의 고객 만족도를 함께 달성했습니다.'
+        ]
+      },
+      {
+        heading: '신뢰 가능한 자동화와 통제 구조를 뒷받침하는 연구',
+        paragraphs: [
+          '슈나이더만(2020)은 높은 자동화가 인간 통제와 결합할 때 신뢰성과 안전성을 확보한다고 제시했고, 바레도 아리에타 등(2019)은 설명 가능성을 통한 책임 있는 도입을 강조했습니다. 워너와 베거(2018) 역시 감지·포착·전환을 반복하는 동적 역량이 장기 성과를 가른다고 밝혔습니다.'
+        ]
+      },
+      {
+        heading: '비즈니스 마인드셋으로 짜는 랩리워크의 에이전트 설계',
+        paragraphs: [
+          '랩리워크는 DOMAIN 6단계 중 Accountable 책임 경계와 Integrate 협업 통합을 D3 의사결정 역량과 결합해, 한 장의 기준 문서로 입력 데이터·판단 규칙·예외 중단 조건을 명문화한 위에서만 에이전틱 AI가 작동하도록 설계합니다.'
+        ]
+      },
+      {
+        heading: '자주 묻는 질문',
+        paragraphs: [
+          '작은 기업도 거대한 통합 플랫폼이 있어야 자율형 에이전트를 쓸 수 있나요? 그렇지 않습니다. 현재 쓰는 문서와 업무 도구의 승인 규칙과 예외 기준을 명확히 적어 두고 작은 반복 과업 하나에서 시작해 측정과 개선 주기를 돌리는 일이 핵심입니다.',
+          '자율형 에이전트를 도입할 때 가장 먼저 경계해야 할 실수는 무엇인가요? 규칙과 권한 한도를 정하지 않은 채 확률론적 모델에 최종 실행 버튼을 바로 넘기는 일입니다. 되돌리기 어려운 동작에는 반드시 결정론적 확인 조건과 사람의 승인 절차를 걸어 두어야 합니다.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: '작은 기업도 거대한 통합 플랫폼이 있어야 자율형 에이전트를 쓸 수 있나요?',
+        answer: '그렇지 않습니다. 핵심은 플랫폼의 가격이 아니라 현재 쓰는 문서와 업무 도구의 승인 규칙, 예외 기준을 명확히 적어 두고 작은 반복 과업 하나에서 시작해 측정과 개선 주기를 돌리는 일입니다.'
+      },
+      {
+        question: '자율형 에이전트를 도입할 때 가장 먼저 경계해야 할 실수는 무엇인가요?',
+        answer: '규칙과 권한 한도를 정하지 않은 채 확률론적 모델에 최종 실행 버튼을 바로 넘기는 일입니다. 할인 승인이나 대외 발송처럼 되돌리기 어려운 동작에는 반드시 결정론적 확인 조건과 사람의 승인 절차를 걸어 두어야 합니다.'
+      }
+    ],
+    takeaways: [
+      'AI 모델 단독으로는 기업을 운영할 수 없으며, 가능성을 제안하는 확률론적 AI와 규칙·권한을 지키는 결정론적 시스템이 함께 작동해야 합니다.',
+      '빠르게 집중해 검증하고 확장하며 측정·개선하는 3단계 운영 주기를 돌려야 실질적인 비즈니스 ROI가 유지됩니다.',
+      'Accountable 책임 경계와 D3 기준 문서를 먼저 세워 높은 자동화와 안전한 인간 통제를 동시에 확보해야 합니다.'
+    ],
+    citations: [
+      { text: 'Shneiderman, B. (2020). Human-Centered Artificial Intelligence: Reliable, Safe & Trustworthy. International Journal of Human-Computer Interaction.', url: 'https://doi.org/10.1080/10447318.2020.1741118' },
+      { text: 'Barredo Arrieta, A., Díaz-Rodríguez, N., Del Ser, J., Bennetot, A., Tabik, S., Barbado, A., Garcia, S., Gil-Lopez, S., Molina, D., Benjamins, R., Chatila, R., & Herrera, F. (2019). Explainable Artificial Intelligence (XAI): Concepts, taxonomies, opportunities and challenges toward responsible AI. Information Fusion.', url: 'https://doi.org/10.1016/j.inffus.2019.12.012' },
+      { text: 'Warner, K. S. R., & Wäger, M. (2018). Building dynamic capabilities for digital transformation: An ongoing process of strategic renewal. Long Range Planning.', url: 'https://doi.org/10.1016/j.lrp.2018.12.001' }
+    ]
+  },
+  {
     path: '/blog/from-individual-ai-productivity-to-firm-ax-performance',
     title: '직원은 AI로 빨라졌는데 회사는 왜 그대로일까: 개인 생산성을 기업 성과로 잇는 기업 AX 설계',
     description: '2026 AX in Action 기조강연(강효석 서울대 교수)과 실증 연구를 바탕으로, AI 역량의 울퉁불퉁한 경계와 번아웃 역설을 넘어 개인 생산성을 조직 수익성으로 연결하는 기업 AX 설계 기준을 정리합니다.',
@@ -1365,7 +1435,7 @@ function articleSchema(post) {
     articleSection: post.category,
     keywords: post.keywords,
     author: {
-      '@type': 'Person',
+      '@type': post.author === site.name ? 'Organization' : 'Person',
       name: post.author
     },
     publisher: {
@@ -2202,10 +2272,25 @@ for (const post of fieldNotePosts) {
 }
 
 for (const post of posts) {
-  await writeRoute(post.path, injectMeta(shell, post, [
+  const schemas = [
     jsonScript(articleSchema(post)),
     jsonScript(breadcrumbSchema(post, post.title))
-  ], articleBody(post)));
+  ];
+  if (post.faqs?.length) {
+    schemas.push(jsonScript({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: post.faqs.map(faq => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer
+        }
+      }))
+    }));
+  }
+  await writeRoute(post.path, injectMeta(shell, post, schemas, articleBody(post)));
 }
 
 const allRssEntries = [...posts, ...fieldNotePosts].sort((a, b) => b.datePublished.localeCompare(a.datePublished));
