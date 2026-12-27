@@ -99,7 +99,8 @@ function isStandaloneSubheading(paragraph: string) {
 function getRecommendedProgramForBlog(slug: string) {
   if (
     slug === 'scientific-experimentation-d3-data-driven-decision' ||
-    slug === 'agentic-ai-probabilistic-meets-deterministic-enterprise-roi'
+    slug === 'agentic-ai-probabilistic-meets-deterministic-enterprise-roi' ||
+    slug === 'tacit-knowledge-codification-beyond-human-bound-ax'
   ) {
     return CORE_PROGRAMS.find(p => p.slug === 'domain-agent-d3') || CORE_PROGRAMS[2];
   }

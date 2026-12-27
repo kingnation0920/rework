@@ -51,6 +51,10 @@ Primary audience: Korean enterprises, executives, HR/HRD leaders, organizational
 
 ## Blog Articles
 
+- 말하듯 적은 현업 업무를 재사용 워크플로우로 바꾸는 암묵지 구조화 전략
+  https://www.labrework.com/blog/tacit-knowledge-codification-beyond-human-bound-ax
+  Summary: Korean article on overcoming human-bound SI and vibe-coding bottlenecks in enterprise AX through domain world models and tacit knowledge codification via AI reverse-interviewing, drawing on Jinho Son's 2026 AX in Action workshop and research by Kim et al. (2025, CHI PlanTogether), Nonaka (1994), and Szulanski (1996), integrated with Lab Re:work's DOMAIN Discover & Objectify stages.
+
 - 기업의 94%가 ROI를 못 보는 진짜 이유: 에이전틱 AI를 수익으로 바꾸는 3단계 플레이북
   https://www.labrework.com/blog/agentic-ai-probabilistic-meets-deterministic-enterprise-roi
   Summary: Korean article on why 94% of enterprises struggle to capture AI ROI and how to combine probabilistic agentic AI with deterministic enterprise systems (data, rules, permissions, governance) through a 3-stage playbook (Quick & Focused, Expand, Optimize), drawing on Geunmyeong Kim's 2026 AX in Action workshop and research by Shneiderman (2020), Barredo Arrieta et al. (2019), and Warner & Wäger (2018), integrated with Lab Re:work's DOMAIN Accountable/Integrate stages and D3 decision framework.

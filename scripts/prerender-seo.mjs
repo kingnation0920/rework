@@ -16,6 +16,76 @@ const site = {
 
 const posts = [
   {
+    path: '/blog/tacit-knowledge-codification-beyond-human-bound-ax',
+    title: '말하듯 적은 현업 업무를 재사용 워크플로우로 바꾸는 암묵지 구조화 전략',
+    description: '2026 AX in Action 워크숍(손진호 알고리즘랩스 대표)과 지식 창조·HCI 연구를 바탕으로, 투입 인력에 묶인 용역형 전환의 한계를 넘어 숙련자 암묵지 구조화로 확장 가능한 AI 워크플로우를 만드는 기준을 정리합니다.',
+    category: '워크 리디자인',
+    datePublished: '2026-12-27',
+    dateModified: '2026-12-27',
+    author: '랩리워크',
+    keywords: ['암묵지 구조화', '도메인 모델', 'AI 에이전트', '워크 리디자인', 'DOMAIN 6단계'],
+    sections: [
+      {
+        heading: '암묵지 구조화란 무엇인가',
+        paragraphs: [
+          '컨설턴트가 직접 인터뷰하고 개발자가 건별로 구현하는 방식의 AI 전환은 투입 인력 수에 묶여 전사 규모로 확장되지 않습니다. 산업 가치사슬을 움직이는 진짜 원리는 문서에 없는 숙련자의 판단 규칙이므로, AI가 역질문으로 꺼내어 정리하는 지식 구조화가 먼저입니다.',
+          '암묵지 구조화란 숙련자의 머릿속과 손끝에만 남아 있어 문서에 적히지 않은 현장 판단 기준, 예외 처리 조건, 우선순위 규칙을 AI와 대화하며 재사용 가능한 흐름과 데이터 형태로 꺼내어 기록하는 작업을 말합니다.'
+        ]
+      },
+      {
+        heading: '인력 투입량에 묶여 멈추는 세 가지 병목',
+        paragraphs: [
+          '2026년 12월 2일 AX in Action 포럼 워크숍에서 손진호 대표는 차별화된 현장 이해 부족, 투입 공수 중심의 고급 SI 견적 한계, 거버넌스와 기술부채가 남는 바이브 코딩의 한계를 짚었습니다. 발굴·구축·확산이 모두 사람 수에 묶여 있으면 조직 규모가 커질수록 비용과 시간의 벽에 부딪힙니다.'
+        ]
+      },
+      {
+        heading: '물리 모델과 사회 모델을 넘어 도메인 모델로',
+        paragraphs: [
+          '현업 실무자가 매일 수행하는 일을 말하듯 그대로 적고 AI가 빈틈을 파고드는 역질문을 던져 주면, 45분 안팎의 짧은 대화만으로도 하나의 업무 흐름 초안을 뽑아낼 수 있습니다. 외부 전문가가 건별 맞춤 개발을 떠안기보다 재사용할 수 있는 암묵지 구조화 체계를 조직 안에 남겨 공수 의존도를 낮추어야 합니다.'
+        ]
+      },
+      {
+        heading: '암묵지의 이전과 구조화를 증명한 학술 연구',
+        paragraphs: [
+          '노나카(1994)는 개인의 암묵지가 외부화를 통해 명시적 개념과 절차로 바뀔 때 조직 자산이 된다고 설명했고, 술란스키(1996)는 인과적 모호성으로 인한 내부 끈적임이 사내 확산의 핵심 장벽임을 실증했습니다. 김 등(2025)의 CHI 연구 역시 정보 그래프와 LLM을 결합한 협업 계획이 의사소통 간극을 줄이고 과업 정의를 정교화함을 입증했습니다.'
+        ]
+      },
+      {
+        heading: '공수 견적이 아니라 재사용 자산을 남기는 랩리워크',
+        paragraphs: [
+          '랩리워크는 DOMAIN 6단계의 앞단인 Discover와 Objectify 단계에 집중해 현업 담당자의 반복 작업과 예외 판단 순간을 구조화된 질문표와 도면으로 정리하고, 다음 팀의 에이전트 설계와 신규 직원 교육의 출발 자산으로 축적합니다.'
+        ]
+      },
+      {
+        heading: '자주 묻는 질문',
+        paragraphs: [
+          '현업이 직접 코딩 도구로 업무를 자동화하는 시도는 하지 말아야 하나요? 작은 개인 실험으로는 유익합니다. 다만 여러 팀이 함께 쓰는 업무라면 보안, 권한, 유지보수 책임과 함께 판단 규칙을 먼저 문서로 정리해 기술부채로 남지 않게 관리해야 합니다.',
+          '숙련자가 자기 노하우를 꺼내 놓는 일을 번거로워하거나 꺼릴 때는 어떻게 하나요? 백지 문서를 채우라고 지시하지 말고 AI가 먼저 구체적 상황을 물어보는 짧은 인터뷰 형식을 써야 합니다. 아울러 공유된 노하우가 본인 평가와 재사용 기여로 정당하게 인정받는 기준을 먼저 약속해야 합니다.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: '현업이 직접 코딩 도구로 업무를 자동화하는 시도는 하지 말아야 하나요?',
+        answer: '작은 개인 실험으로는 유익합니다. 다만 여러 팀이 함께 쓰는 업무라면 보안, 권한, 유지보수 책임과 함께 판단 규칙을 먼저 문서로 정리해 기술부채로 남지 않게 관리해야 합니다.'
+      },
+      {
+        question: '숙련자가 자기 노하우를 꺼내 놓는 일을 번거로워하거나 꺼릴 때는 어떻게 하나요?',
+        answer: '백지 문서를 채우라고 지시하지 말고 AI가 먼저 구체적 상황을 물어보는 짧은 인터뷰 형식을 써야 합니다. 아울러 공유된 노하우가 본인 평가와 재사용 기여로 정당하게 인정받는 기준을 먼저 약속해야 합니다.'
+      }
+    ],
+    takeaways: [
+      '발굴, 구축, 확산이 투입 인력 수에 묶인 용역형 AI 전환은 거버넌스와 기술부채 벽에 막혀 확장되지 않습니다.',
+      'AI가 역질문으로 현장 경험을 끌어내어 재사용 가능한 워크플로우로 옮기는 암묵지 구조화가 확장의 열쇠입니다.',
+      'DOMAIN Discover와 Objectify로 쌓은 판단 기준 자산은 에이전트 개발과 조직 학습의 공통 토대가 됩니다.'
+    ],
+    citations: [
+      { text: 'Kim, D. H., Jeong, D., Yadgarova, S., Shin, H., & Kim, J. (2025). PlanTogether: Facilitating AI Application Planning Using Information Graphs and Large Language Models. CHI Conference on Human Factors in Computing Systems.', url: 'https://doi.org/10.1145/3706598.3714044' },
+      { text: 'Nonaka, I. (1994). A Dynamic Theory of Organizational Knowledge Creation. Organization Science.', url: 'https://doi.org/10.1287/orsc.5.1.14' },
+      { text: 'Szulanski, G. (1996). Exploring internal stickiness: Impediments to the transfer of best practice within the firm. Strategic Management Journal.', url: 'https://doi.org/10.1002/smj.4250171105' }
+    ]
+  },
+  {
     path: '/blog/agentic-ai-probabilistic-meets-deterministic-enterprise-roi',
     title: '기업의 94%가 ROI를 못 보는 진짜 이유: 에이전틱 AI를 수익으로 바꾸는 3단계 플레이북',
     description: '2026 AX in Action 워크숍(김근명 세일즈포스 아키텍트)과 인간 중심 AI 연구를 바탕으로, 확률론적 에이전틱 AI와 결정론적 핵심 시스템을 결합해 실질 ROI를 만드는 3단계 설계 원칙을 정리합니다.',
