@@ -16,6 +16,76 @@ const site = {
 
 const posts = [
   {
+    path: '/blog/three-kpi-ai-performance-management-contribution-paradox',
+    title: 'AI로 일을 줄인 직원이 오히려 불이익을 걱정한다면: 기여 역설과 Shadow AI를 푸는 AI 성과관리',
+    description: 'AI로 업무를 줄인 직원이 역할 축소와 유지보수 부담을 우려해 Shadow AI로 숨어드는 기여 역설을 짚고, 구성원·AI·상호작용 3-KPI로 성과 귀속을 설계하는 AI 성과관리 기준을 정리합니다.',
+    category: '성과·리더십',
+    datePublished: '2026-12-29',
+    dateModified: '2026-12-29',
+    author: '랩리워크',
+    keywords: ['AI 성과관리', '3-KPI', '기여 역설', 'Shadow AI', '성과·리더십', 'DOMAIN 6단계'],
+    sections: [
+      {
+        heading: 'AI 성과관리란 무엇인가',
+        paragraphs: [
+          '구성원이 AI로 업무 시간을 줄일수록 본인 역할이 좁아지거나 평가에서 불이익을 우려하면, 노하우를 숨기고 개인적으로만 AI를 쓰는 Shadow AI가 퍼집니다. 구성원 KPI, AI KPI, 상호작용 KPI를 분리하는 3축 설계는 기여 역설을 풀고 합리적인 인력 운영 기준을 세우는 출발점입니다.',
+          'AI 성과관리란 AI가 만들어 낸 직접 효율과 그 AI를 설계하고 검증하며 유지보수한 구성원의 인간 기여를 분리해 측정하고 보상하는 평가 체계를 말합니다.'
+        ]
+      },
+      {
+        heading: '일을 줄여 놓았더니 내 자리가 좁아지는 기여 역설',
+        paragraphs: [
+          '사내 업무 자동화를 만든 실무자에게 유지보수 문의만 몰리고 공식 점수가 없으며, 절감된 공수가 보고될수록 본인 역할이 축소될까 두려워지면 기여 역설이 발생합니다. 기존 평가 기준을 그대로 둔 채 효율화만 재촉하면 구성원은 Shadow AI로 숨어들 수밖에 없습니다.'
+        ]
+      },
+      {
+        heading: '기술의 한계가 아니라 성과 귀속과 평가 구조의 문제',
+        paragraphs: [
+          '통제 정책이나 단순 AI 사용 횟수 지표만으로는 형식적 활용만 늘어납니다. 사람 본연의 판단 성과, AI 자동화 처리 효율, 그리고 업무 분해·기준 객관화·고도화를 이끈 인간의 기여 세 층위를 분리하고 직급별 기대 역할을 함께 반영해야 공정성이 생깁니다.'
+        ]
+      },
+      {
+        heading: '알고리즘 통제와 지식 은폐에 관한 연구 근거',
+        paragraphs: [
+          '켈로그 등(2020)은 불투명한 알고리즘 통제가 우회 행동과 비공식 저항을 부른다고 정리했고, 코넬리 등(2019)은 평가 불이익과 권력 상실을 예상할 때 지식 은폐가 강해진다고 밝혔습니다. 탕 등(2023) 역시 AI 상호작용 환경의 정서적 부담을 관리하지 않으면 몰입이 흔들림을 입증했습니다.'
+        ]
+      },
+      {
+        heading: '3-KPI 분리 설계로 보는 랩리워크의 해법',
+        paragraphs: [
+          '랩리워크는 기존 인사 시스템을 통째로 갈아엎기 전에 구성원 KPI, AI KPI, 상호작용 KPI를 분리 측정하는 3-KPI 통합 구조를 제안합니다. DOMAIN 6단계 기반 문제 정의·판단 기준 객관화·유지보수·사내 재사용 가치를 공식 기여로 인정해 Shadow AI를 자발적으로 양지화합니다.'
+        ]
+      },
+      {
+        heading: '자주 묻는 질문',
+        paragraphs: [
+          'AI 성과관리를 도입하려면 기존 ERP나 인사평가 시스템을 전부 새로 개발해야 하나요? 아닙니다. 기존 부서별 KPI 논리 위에 AI 성과와 상호작용 기여 항목을 얹어 대표 부서 한 곳에서 먼저 시범 검증하는 편이 현실적입니다.',
+          'AI 사용 횟수를 그대로 평가 지표로 쓰면 안 되는 이유는 무엇인가요? 단순 접속 빈도나 호출 건수만 재면 보여 주기식 질문만 늘고 실제 업무 개선은 일어나지 않습니다. 절감된 공수, 오류 감소, 사내 재사용 가치를 보는 편이 정확합니다.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: 'AI 성과관리를 도입하려면 기존 ERP나 인사평가 시스템을 전부 새로 개발해야 하나요?',
+        answer: '아닙니다. 처음부터 거대한 시스템을 바꾸기보다 기존 부서별 KPI 논리 위에 AI 성과와 상호작용 기여 항목을 얹어 대표 부서 한 곳에서 먼저 시범 검증하는 편이 현실적입니다.'
+      },
+      {
+        question: 'AI 사용 횟수를 그대로 평가 지표로 쓰면 안 되는 이유는 무엇인가요?',
+        answer: '단순 접속 빈도나 호출 건수만 재면 보여 주기식 질문만 늘고 실제 업무 개선은 일어나지 않습니다. 사용 횟수보다 절감된 공수, 오류 감소, 그리고 다른 팀원이 실제로 가져다 쓴 재사용 가치를 보는 편이 정확합니다.'
+      }
+    ],
+    takeaways: [
+      'AI로 업무 시간을 줄인 구성원이 역할 축소나 유지보수 과부하를 우려하면 Shadow AI와 지식 은폐가 확산됩니다.',
+      '알고리즘 통제와 지식 은폐 연구는 평가 기준의 투명성과 심리적 안전감이 전제돼야 자발적 노하우 공유가 일어남을 보여 줍니다.',
+      '구성원 KPI, AI KPI, 상호작용 KPI를 분리하는 3-KPI 설계로 제작·검증·재사용 기여를 인정해야 지속 가능한 AI 성과관리가 작동합니다.'
+    ],
+    citations: [
+      { text: 'Kellogg, K. C., Valentine, M. A., & Christin, A. (2020). Algorithms at Work: The New Contested Terrain of Control. Academy of Management Annals.', url: 'https://doi.org/10.5465/annals.2018.0174' },
+      { text: 'Connelly, C. E., Černe, M., Dysvik, A., & Škerlavaj, M. (2019). Understanding knowledge hiding in organizations. Journal of Organizational Behavior.', url: 'https://doi.org/10.1002/job.2407' },
+      { text: 'Tang, P. M., Koopman, J., Mai, K. M., De Cremer, D., Zhang, J. H., Reynders, P., Ng, C. T. S., & Chen, I.-H. (2023). No person is an island: Unpacking the work and after-work consequences of interacting with artificial intelligence. Journal of Applied Psychology.', url: 'https://doi.org/10.1037/apl0001103' }
+    ]
+  },
+  {
     path: '/blog/tacit-knowledge-codification-beyond-human-bound-ax',
     title: '말하듯 적은 현업 업무를 재사용 워크플로우로 바꾸는 암묵지 구조화 전략',
     description: '2026 AX in Action 워크숍(손진호 알고리즘랩스 대표)과 지식 창조·HCI 연구를 바탕으로, 투입 인력에 묶인 용역형 전환의 한계를 넘어 숙련자 암묵지 구조화로 확장 가능한 AI 워크플로우를 만드는 기준을 정리합니다.',

@@ -56,9 +56,15 @@
   </url>
   <url>
     <loc>https://www.labrework.com/blog</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.labrework.com/blog/three-kpi-ai-performance-management-contribution-paradox</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.labrework.com/blog/tacit-knowledge-codification-beyond-human-bound-ax</loc>

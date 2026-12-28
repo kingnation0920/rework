@@ -51,6 +51,10 @@ Primary audience: Korean enterprises, executives, HR/HRD leaders, organizational
 
 ## Blog Articles
 
+- AI로 일을 줄인 직원이 오히려 불이익을 걱정한다면: 기여 역설과 Shadow AI를 푸는 AI 성과관리
+  https://www.labrework.com/blog/three-kpi-ai-performance-management-contribution-paradox
+  Summary: Korean article explaining contribution-induced self-obsolescence (기여 역설) and Shadow AI when organizations push AI efficiency without updating performance evaluation, introducing Lab Re:work's 3-KPI framework (Human KPI, AI KPI, Interaction KPI via DOMAIN) grounded in Kellogg et al. (2020), Connelly et al. (2019), and Tang et al. (2023).
+
 - 말하듯 적은 현업 업무를 재사용 워크플로우로 바꾸는 암묵지 구조화 전략
   https://www.labrework.com/blog/tacit-knowledge-codification-beyond-human-bound-ax
   Summary: Korean article on overcoming human-bound SI and vibe-coding bottlenecks in enterprise AX through domain world models and tacit knowledge codification via AI reverse-interviewing, drawing on Jinho Son's 2026 AX in Action workshop and research by Kim et al. (2025, CHI PlanTogether), Nonaka (1994), and Szulanski (1996), integrated with Lab Re:work's DOMAIN Discover & Objectify stages.

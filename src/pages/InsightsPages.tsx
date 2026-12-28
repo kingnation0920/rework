@@ -104,7 +104,10 @@ function getRecommendedProgramForBlog(slug: string) {
   ) {
     return CORE_PROGRAMS.find(p => p.slug === 'domain-agent-d3') || CORE_PROGRAMS[2];
   }
-  if (slug === 'ai-era-talent-evaluation-criteria') {
+  if (
+    slug === 'ai-era-talent-evaluation-criteria' ||
+    slug === 'three-kpi-ai-performance-management-contribution-paradox'
+  ) {
     return CORE_PROGRAMS.find(p => p.slug === 'kpi-governance') || CORE_PROGRAMS[1];
   }
   if (
