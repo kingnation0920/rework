@@ -51,6 +51,10 @@ Primary audience: Korean enterprises, executives, HR/HRD leaders, organizational
 
 ## Blog Articles
 
+- AI 인력 부족은 개발자 부족이 아니다: 가치사슬 기반 AI 인력 분류로 다시 짜는 비개발 직군 AX 전략
+  https://www.labrework.com/blog/value-chain-ai-workforce-classification-non-developer-ax
+  Summary: Korean article based on SPRi Issue Report IS-227 (2026) and research by Acemoglu & Restrepo (2019), Felten et al. (2021), and Babina et al. (2024), explaining why enterprise AI talent shortages stem from bottlenecks in validation, operations, domain integration, and non-developer adoption rather than core developers alone, connecting 8-stage value-chain workforce classification (core, applied, convergence, general-use) with Lab Re:work's DOMAIN 6-stage and 4-Task Classification Matrix.
+
 - AI로 일을 줄인 직원이 오히려 불이익을 걱정한다면: 기여 역설과 Shadow AI를 푸는 AI 성과관리
   https://www.labrework.com/blog/three-kpi-ai-performance-management-contribution-paradox
   Summary: Korean article explaining contribution-induced self-obsolescence (기여 역설) and Shadow AI when organizations push AI efficiency without updating performance evaluation, introducing Lab Re:work's 3-KPI framework (Human KPI, AI KPI, Interaction KPI via DOMAIN) grounded in Kellogg et al. (2020), Connelly et al. (2019), and Tang et al. (2023).
