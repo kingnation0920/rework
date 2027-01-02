@@ -115,7 +115,8 @@ function getRecommendedProgramForBlog(slug: string) {
     slug === 'ai-leadership-employee-trust-work-change' ||
     slug === 'why-smart-organizations-resist-ai-four-frictions' ||
     slug === 'breaking-false-alignment-true-agreement-ai-culture' ||
-    slug === 'conflict-intelligent-leadership-cloud-problems-ax'
+    slug === 'conflict-intelligent-leadership-cloud-problems-ax' ||
+    slug === 'atd-2026-hrd-shift-multiplier-leadership-context-over-content'
   ) {
     return CORE_PROGRAMS.find(p => p.slug === 'ax-leadership') || CORE_PROGRAMS[3];
   }

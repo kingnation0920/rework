@@ -16,6 +16,78 @@ const site = {
 
 const posts = [
   {
+    path: '/blog/atd-2026-hrd-shift-multiplier-leadership-context-over-content',
+    title: 'ATD 2026이 보여준 HRD의 전환: 정답을 주는 리더에서 질문하는 멀티플라이어로 바꾸는 AI 시대 리더십 교육',
+    description: 'ATD 2026 ICE의 323개 세션 분석과 리즈 와이즈먼 기조강연, 리더십 메타분석 연구를 바탕으로 정답 지시형 관리자에서 심리적 안전감과 맥락을 설계하는 멀티플라이어로 전환하는 AI 시대 리더십 교육 체크리스트를 정리합니다.',
+    category: 'AI HRD',
+    datePublished: '2027-01-02',
+    dateModified: '2027-01-02',
+    author: '랩리워크',
+    keywords: ['ATD 2026', 'AI 시대 리더십', '심리적 안전감', 'AI HRD', '멀티플라이어 리더십'],
+    sections: [
+      {
+        heading: '멀티플라이어 리더십이란 무엇인가',
+        paragraphs: [
+          '2026년 5월 열린 ATD 2026에서 리더십 개발은 3년 연속 최다 세션 트랙을 기록했고, 핵심 1위 키워드는 기술이 아니라 심리적 안전감과 신뢰였습니다.',
+          '멀티플라이어 리더십이란 AI와 정보가 넘치는 환경에서 리더가 스스로 모든 정답을 쥔 해결사가 되려 하지 않고, 명확한 문제 정의와 질문, 심리적 안전감을 통해 구성원의 사고력과 소유권을 끌어올리는 리더십 방식을 말합니다.'
+        ]
+      },
+      {
+        heading: '기술의 파도 한가운데서 다시 소환된 심리적 안전감과 펜의 비유',
+        paragraphs: [
+          'ATD 2026의 7개 대형 트랙 323개 세션을 분석한 결과 리더십 트랙 1위 키워드는 심리적 안전감과 신뢰였으며, 학습 효과 측정과 ROI도 독립 키워드 군으로 떠올랐습니다. 리즈 와이즈먼은 기조강연에서 리더가 손에 쥔 펜을 팀원에게 돌려주어 실무자가 주도권을 쥐게 하는 우아한 절제를 강조했습니다.'
+        ]
+      },
+      {
+        heading: '지식(콘텐츠)에서 맥락(컨텍스트)으로 옮겨 가는 평가 기준',
+        paragraphs: [
+          '자료와 지식 같은 콘텐츠는 이제 AI가 순식간에 가져옵니다. 반면 우선순위, 이해관계자 우려, 과거 의사결정 맥락 같은 컨텍스트는 현장의 경험으로만 쌓입니다. AI 시대의 리더와 HRD가 길러야 할 역량은 정답을 많이 아는 지식이 아니라 맥락을 읽고 명확한 과제를 설계하는 힘입니다.'
+        ]
+      },
+      {
+        heading: '권한 위임, 코칭, 겸손한 리더십의 효과를 입증한 연구',
+        paragraphs: [
+          '리 등(2018)의 임파워링 리더십 메타분석은 과업 성과와 창의성 향상을 밝혔고, 존스 등(2016)은 직장 코칭이 기술 습득과 자기효능감을 높임을 검증했습니다. 오웬스와 헤크먼(2016) 역시 겸손한 리더십이 팀 학습과 성과로 이어짐을 확인했습니다.'
+        ]
+      },
+      {
+        heading: '현장 리더십을 바꾸는 랩리워크의 점검 기준 4가지',
+        paragraphs: [
+          '랩리워크는 Desire 프리즘 동기 진단과 1on1 코칭 가이드를 결합해 회의 질문 비중, 수정 기준 제시 여부, 절감 시간의 핵심 과업 재배치, 현업 1on1 실행률과 업무 흐름 변화 추적을 점검합니다.'
+        ]
+      },
+      {
+        heading: '자주 묻는 질문',
+        paragraphs: [
+          'ATD 2026 트렌드를 반영할 때 팀장 AI 리더십 교육에서 가장 먼저 바꿔야 할 것은 무엇인가요? 프롬프트 기능 시연 비중을 줄이고, AI 결과물을 팀원과 어떻게 검토하며 권한과 책임을 나눌지 다루는 실전 1on1과 피드백 시뮬레이션으로 전환해야 합니다.',
+          '교육 효과 측정(ROI)을 강화하려면 HRD 담당자가 당장 무엇부터 기록해야 하나요? 수강 완료율과 만족도 외에 반복 업무 소요 시간 변화, 리더의 위임·피드백 행동 변화, 현업 업무 흐름 개선 건수 가운데 한두 가지를 사전 합의해 추적하는 것이 현실적입니다.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: 'ATD 2026 트렌드를 반영할 때 팀장 AI 리더십 교육에서 가장 먼저 바꿔야 할 것은 무엇인가요?',
+        answer: '프롬프트 기능 시연 비중을 줄이고, AI가 만든 결과물을 팀원과 어떻게 검토하며 어떤 기준으로 권한과 책임을 나눌지 다루는 실전 1on1과 피드백 시뮬레이션으로 전환해야 합니다.'
+      },
+      {
+        question: '교육 효과 측정(ROI)을 강화하려면 HRD 담당자가 당장 무엇부터 기록해야 하나요?',
+        answer: '수강 완료율과 강의 만족도 외에, 교육 전후 팀의 반복 업무 소요 시간 변화, 리더의 위임·피드백 행동 변화, 실제 현업에 적용된 업무 흐름 개선 건수 가운데 한두 가지를 사전 합의해 추적하는 것이 현실적입니다.'
+      }
+    ],
+    takeaways: [
+      'ATD 2026에서 리더십 개발은 3년 연속 최다 세션 트랙을 기록했고, 핵심 1위 키워드는 기술이 아니라 심리적 안전감과 신뢰였습니다.',
+      '지식(콘텐츠)이 흔해진 AI 시대에는 정답을 제시하는 해결사가 아니라 맥락(컨텍스트)을 설계하고 팀에게 펜을 돌려주는 멀티플라이어 리더십이 요구됩니다.',
+      '임파워링 리더십·코칭·겸손한 리더십 연구와 Desire 프리즘·1on1 실행 지표를 결합해야 리더십 교육이 현업 행동 변화로 이어집니다.'
+    ],
+    citations: [
+      { text: '서울대학교 산업인력개발학과 피플랩 · ATD 2026 ICE 디브리핑 리포트. (2026). ATD 2026 ICE 트랙·세션 분석 및 기조강연(Liz Wiseman) 리뷰.' },
+      { text: 'World Economic Forum. (2025). The Future of Jobs Report 2025.' },
+      { text: 'Lee, A., Willis, S., & Tian, A. W. (2018). Empowering leadership: A meta-analytic examination of incremental contribution, mediation, and moderation. Journal of Organizational Behavior.', url: 'https://doi.org/10.1002/job.2220' },
+      { text: 'Jones, R. J., Woods, S. A., & Guillaume, Y. R. F. (2016). The effectiveness of workplace coaching: A meta-analysis of learning and performance outcomes from coaching. Journal of Occupational and Organizational Psychology.', url: 'https://doi.org/10.1111/joop.12119' },
+      { text: 'Owens, B. P., & Hekman, D. R. (2016). How Does Leader Humility Influence Team Performance? Exploring the Mechanisms of Contagion and Collective Promotion Focus. Academy of Management Journal.', url: 'https://doi.org/10.5465/amj.2013.0660' }
+    ]
+  },
+  {
     path: '/blog/value-chain-ai-workforce-classification-non-developer-ax',
     title: 'AI 인력 부족은 개발자 부족이 아니다: 가치사슬 기반 AI 인력 분류로 다시 짜는 비개발 직군 AX 전략',
     description: 'SPRi 이슈리포트 IS-227(2026)과 실증 연구를 바탕으로, 개발자 부족 프레임의 한계를 넘어 8단계 가치사슬과 코어·응용·융합·일반활용 4유형 AI 인력 분류로 비개발 현업 AX를 설계하는 전략을 정리합니다.',

@@ -51,6 +51,10 @@ Primary audience: Korean enterprises, executives, HR/HRD leaders, organizational
 
 ## Blog Articles
 
+- ATD 2026이 보여준 HRD의 전환: 정답을 주는 리더에서 질문하는 멀티플라이어로 바꾸는 AI 시대 리더십 교육
+  https://www.labrework.com/blog/atd-2026-hrd-shift-multiplier-leadership-context-over-content
+  Summary: Korean article synthesizing ATD 2026 ICE (323-session analysis, psychological safety and trust as the top leadership keyword, Liz Wiseman's multiplier keynote, content-to-context shift, and WEF 2025) alongside meta-analyses by Lee et al. (2018), Jones et al. (2016), and Owens & Hekman (2016), connected with Lab Re:work's Desire Prism and 1on1 coaching checklist.
+
 - AI 인력 부족은 개발자 부족이 아니다: 가치사슬 기반 AI 인력 분류로 다시 짜는 비개발 직군 AX 전략
   https://www.labrework.com/blog/value-chain-ai-workforce-classification-non-developer-ax
   Summary: Korean article based on SPRi Issue Report IS-227 (2026) and research by Acemoglu & Restrepo (2019), Felten et al. (2021), and Babina et al. (2024), explaining why enterprise AI talent shortages stem from bottlenecks in validation, operations, domain integration, and non-developer adoption rather than core developers alone, connecting 8-stage value-chain workforce classification (core, applied, convergence, general-use) with Lab Re:work's DOMAIN 6-stage and 4-Task Classification Matrix.
